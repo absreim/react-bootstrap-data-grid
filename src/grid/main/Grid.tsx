@@ -6,6 +6,7 @@ import {
   FC,
   ReactNode,
   useCallback,
+  useId,
   useMemo,
   useRef,
 } from "react";
@@ -25,6 +26,11 @@ import useInterfaces from "../../common/toolbar/useInterfaces";
 import ToolbarContainer from "../../common/toolbar/ToolbarContainer";
 import { RowId } from "../../common";
 import useSelectionFns from "../../common/pipeline/useSelectionFns";
+import {
+  GridBodySelectionInfo,
+  GridHeaderSelectionInfo,
+} from "./internalTypes";
+import getSelectionCheckboxState from "../../common/selection/getSelectionCheckboxState";
 
 /**
  * The main component for the grid feature of react-bootstrap-data-grid.
@@ -55,6 +61,10 @@ const Grid: FC<GridProps> = ({
   bodyCellFocusVariant,
   styleOptions,
   selectModel,
+  bodySelectionCellVariant,
+  bodySelectionCellFocusVariant,
+  headerSelectionCellVariant,
+  headerSelectionCellFocusVariant,
 }) => {
   const {
     displayRows,
@@ -111,16 +121,18 @@ const Grid: FC<GridProps> = ({
 
   const vertScrollable = height !== undefined && height !== "auto";
   const gridRef = useRef<HTMLDivElement>(null);
+  const ariaColIndexOffset = selectModel && selectModel.mode !== "row" ? 1 : 0;
   const sortableColIndices = sortModel
     ? cols
         .map((_, index) => index + 1)
         .filter((ariaColIndex) => cols[ariaColIndex - 1].sortable)
+        .map((ariaColIndex) => ariaColIndex + ariaColIndexOffset)
     : [];
   const { effectiveCoords, gridClickHandler, gridKeydownHandler } =
     useGridFocus(
       gridRef,
       displayRows.length + 1,
-      cols.length,
+      cols.length + ariaColIndexOffset,
       sortableColIndices,
     );
 
@@ -141,25 +153,40 @@ const Grid: FC<GridProps> = ({
     );
   }, []);
 
-  const selectedSet: Set<RowId> | null = useMemo(() => {
-    if (!(selectModel?.type === "multi")) {
-      return null;
-    }
+  const { getToggleHandler, selectedSet, selectAllHandler, selectionInfo } =
+    useSelectionFns(selectModel, rows);
+  const getRowIsSelected: (id: RowId) => boolean = useCallback(
+    (id: RowId) => selectedSet.has(id),
+    [selectedSet],
+  );
+  const headerSelectionInfo: GridHeaderSelectionInfo | undefined =
+    useMemo(() => {
+      if (!selectModel) {
+        return undefined;
+      }
 
-    return new Set(selectModel?.selected);
-  }, [selectModel?.selected, selectModel?.type]);
-  const getRowIsSelected: (id: RowId) => boolean = useCallback((id: RowId) => {
+      return {
+        mode: selectModel.mode,
+        selectAllHandler,
+        selectCheckboxState: getSelectionCheckboxState(
+          selectionInfo!,
+          rows.length === 0,
+        ),
+      };
+    }, [rows.length, selectAllHandler, selectModel, selectionInfo]);
+  const bodySelectionInfo: GridBodySelectionInfo | undefined = useMemo(() => {
     if (!selectModel) {
-      return false;
+      return undefined;
     }
 
-    if (selectModel.type === "single") {
-      return id === selectModel.selected;
-    }
-
-    return selectedSet!.has(id);
-  }, [selectModel, selectedSet]);
-  const { getRowClickHandler } = useSelectionFns(selectModel, rows);
+    return {
+      type: selectModel.type,
+      mode: selectModel.mode,
+      getRowIsSelected,
+      getToggleHandler,
+    };
+  }, [getRowIsSelected, getToggleHandler, selectModel]);
+  const gridId = useId();
 
   const mainGridComponent = (
     <div
@@ -204,6 +231,9 @@ const Grid: FC<GridProps> = ({
         }
         cellFocusVariant={headerCellFocusVariant}
         sortInfo={sortedRowsOutput}
+        selectionInfo={headerSelectionInfo}
+        selectionCellVariant={headerSelectionCellVariant}
+        selectionCellFocusVariant={headerSelectionCellFocusVariant}
       />
       <GridBody
         focusCoords={effectiveCoords}
@@ -212,8 +242,10 @@ const Grid: FC<GridProps> = ({
         rowVariant={bodyRowVariant}
         cellVariant={bodyCellVariant}
         cellFocusVariant={bodyCellFocusVariant}
-        getRowIsSelected={getRowIsSelected}
-        getRowClickHandler={getRowClickHandler}
+        selectionInfo={bodySelectionInfo}
+        gridId={gridId}
+        selectionCellVariant={bodySelectionCellVariant}
+        selectionCellFocusVariant={bodySelectionCellFocusVariant}
       />
     </div>
   );

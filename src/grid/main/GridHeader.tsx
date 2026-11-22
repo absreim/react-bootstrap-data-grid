@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, KeyboardEventHandler } from "react";
 import getWidthStyles from "./getWidthStyles";
 import classNames from "classnames";
 import { CSS_PREFIX, DEFAULT_COL_WIDTH } from "../../common/constants";
@@ -6,6 +6,7 @@ import { GRID_HEADER_DATA_TEST_ID } from "../constants";
 import { GridHeaderProps } from "./internalTypes";
 import HeaderToggleButton from "../sort/HeaderToggleButton";
 import sortOrderToAriaSort from "../../common/sorting/sortOrderToAriaSort";
+import SelectHeaderCell from "../selection/SelectHeaderCell";
 
 const GridHeader: FC<GridHeaderProps> = ({
   cols,
@@ -15,7 +16,24 @@ const GridHeader: FC<GridHeaderProps> = ({
   focusColIndex,
   cellFocusVariant,
   sortInfo,
+  selectionInfo,
+  selectionCellVariant,
+  selectionCellFocusVariant,
 }) => {
+  const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
+    selectionInfo === undefined
+      ? undefined
+      : (event) => {
+          switch (event.code) {
+            case "Space": {
+              selectionInfo.selectAllHandler();
+              break;
+            }
+            default:
+              return;
+          }
+        };
+
   const { sortingEnabled, sortColDef, setSortColDef } = sortInfo;
   const getSortButtonListener: (colName: string) => () => void =
     (colName) => () => {
@@ -45,6 +63,9 @@ const GridHeader: FC<GridHeaderProps> = ({
       className={classNames(
         vertScrollable ? ["position-sticky", "z-1", "top-0"] : [],
       )}
+      onKeyDown={
+        selectionInfo && selectionInfo.mode !== "column" ? onKeyDown : undefined
+      }
     >
       <div
         role="row"
@@ -56,8 +77,26 @@ const GridHeader: FC<GridHeaderProps> = ({
         display-rowindex={1}
         aria-rowindex={1}
       >
+        {selectionInfo && selectionInfo.mode !== "row" && (
+          <SelectHeaderCell
+            handleSelectAll={selectionInfo.selectAllHandler}
+            checkboxState={selectionInfo.selectCheckboxState}
+            tabIndex={focusColIndex === 1 ? 0 : -1}
+            className={classNames(
+              "rbdg-grid-cell",
+              selectionCellVariant && `${CSS_PREFIX}-${selectionCellVariant}`,
+              selectionCellFocusVariant &&
+                `focus-ring-${selectionCellFocusVariant}`,
+              {
+                "rbdg-focusable-cell": focusColIndex === 1,
+                "z-2": focusColIndex === 1,
+              },
+            )}
+          />
+        )}
         {cols.map((col, index) => {
-          const ariaColIndex = index + 1;
+          const ariaColIndex =
+            index + 1 + (selectionInfo && selectionInfo.mode !== "row" ? 1 : 0);
           const isFocused = focusColIndex === ariaColIndex;
           const cellVariantVal = cellVariant && cellVariant(col, index);
           const cellFocusVariantVal =

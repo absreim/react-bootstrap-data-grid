@@ -1,4 +1,4 @@
-import { MouseEventHandler, useCallback, useId, useMemo } from "react";
+import { useCallback, useId, useMemo } from "react";
 import { MultiSelectModel, SelectModel } from "../selection/types";
 import { SelectionInputModel } from "../../table/selection/SelectionInput";
 import isSubset from "../util/isSubset";
@@ -25,7 +25,7 @@ const useSelectionFns: (
     return (selectModel as MultiSelectModel).selected.length > 0;
   }, [selectModel]);
 
-  const selectAllOnClick: () => void = useCallback(() => {
+  const selectAllHandler: () => void = useCallback(() => {
     if (!selectModel) {
       return;
     }
@@ -45,9 +45,7 @@ const useSelectionFns: (
       selectModel.setSelected(allRowIndices);
     }
 
-    // Button should be disabled in the case of selectionExists &&
-    // selectModel.type === "single", so function execution should never get
-    // to this point.
+    // In case of !selectionExists && selectModel.type === "single", do nothing.
   }, [rows, selectModel, selectionExists]);
 
   const getSelectHandler: (index: RowId) => () => void = (index) => () => {
@@ -64,7 +62,12 @@ const useSelectionFns: (
   };
 
   const getDeselectHandler: (index: RowId) => () => void = (index) => () => {
-    if (!selectModel || selectModel.type === "single") {
+    if (!selectModel) {
+      return;
+    }
+
+    if (selectModel.type === "single") {
+      selectModel.setSelected(null);
       return;
     }
 
@@ -149,19 +152,23 @@ const useSelectionFns: (
     };
   }, [selectModel, selectionExists, rows]);
 
-  const getRowClickHandler: (
-    rowId: RowId,
-  ) => MouseEventHandler<HTMLElement> = (rowId) => () => {
-    if (!rowsAreSelectable) {
-      return;
-    }
-
+  // Like getRowSelectHandler, but also works when the mode is `"column"`.
+  // Useful if column selection is enforced externally.
+  const getToggleHandler: (rowId: RowId) => () => void = (rowId) => () => {
     if (selectedSet.has(rowId)) {
       getDeselectHandler(rowId)();
       return;
     }
 
     getSelectHandler(rowId)();
+  };
+
+  const getRowSelectHandler: (rowId: RowId) => () => void = (rowId) => () => {
+    if (!rowsAreSelectable) {
+      return;
+    }
+
+    getToggleHandler(rowId)();
   };
 
   const getAriaSelectedValue: (id: RowId) => "true" | "false" | undefined = (
@@ -178,11 +185,12 @@ const useSelectionFns: (
     selectedSet,
     rowsAreSelectable,
     selectionInfo,
-    selectAllOnClick,
+    selectAllHandler,
     getSelectHandler,
     getSelectInputModel,
-    getRowClickHandler,
     getAriaSelectedValue,
+    getRowSelectHandler,
+    getToggleHandler,
   };
 };
 
