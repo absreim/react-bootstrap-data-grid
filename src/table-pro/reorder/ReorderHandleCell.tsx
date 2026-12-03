@@ -272,7 +272,7 @@ const ReorderHandleCell: FC<ReorderHandleCellProps> = ({
 
       const onKeyDown: KeyboardCleanupFnParam =
         (removeListeners) => (event) => {
-          if (event.code === "Escape") {
+          if (event.key === "Escape") {
             removeListeners();
             cleanUpDragStates();
             dropTargetRef.current = null;

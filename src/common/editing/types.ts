@@ -23,11 +23,13 @@ export interface EditModel {
    * the table component.
    */
   getUpdateCallback: UpdateCallbackGenerator;
+
   /**
    * Callback function for deleting rows via the UI. Omit this property or pass
    * undefined to disallow deletions via the UI.
    */
   getDeleteCallback?: (id: RowId) => () => void;
+
   /**
    * Specifies a fixed width in pixels for the column that contains the buttons
    * for editing a row. In particular, the min-width and max-width CSS

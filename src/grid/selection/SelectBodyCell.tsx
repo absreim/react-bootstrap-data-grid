@@ -1,45 +1,60 @@
-import { FC, KeyboardEventHandler } from "react";
+import { FC, KeyboardEventHandler, MouseEventHandler } from "react";
 import { SelectBodyCellProps } from "./internalTypes";
 
 const SelectBodyCell: FC<SelectBodyCellProps> = ({
-  selectType,
   isSelected,
   handleSelect,
+  cellHandlersAreEnabled,
   className,
-  tabIndex,
-  radioGroup,
+  isSelectedForFocus,
   label,
+  style,
 }) => {
-  const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
-    handleSelect === undefined
-      ? undefined
-      : (event) => {
-          switch (event.code) {
-            case "Space": {
+  const onCellKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
+    cellHandlersAreEnabled
+      ? (event) => {
+          if (event.target !== event.currentTarget) {
+            return;
+          }
+
+          switch (event.key) {
+            case " ": {
               handleSelect();
               break;
             }
             default:
               return;
           }
-        };
+        }
+      : undefined;
+
+  const onCellClick: MouseEventHandler<HTMLDivElement> | undefined =
+    cellHandlersAreEnabled
+      ? (event) => {
+          if (event.target !== event.currentTarget) {
+            return;
+          }
+
+          handleSelect();
+        }
+      : undefined;
 
   return (
     <div
+      style={style}
       role="gridcell"
       className={className}
-      tabIndex={tabIndex}
-      onClick={handleSelect}
-      onKeyDown={onKeyDown}
+      tabIndex={-1}
+      onClick={onCellClick}
+      onKeyDown={onCellKeyDown}
       aria-colindex={1}
     >
       <input
-        tabIndex={-1}
+        tabIndex={isSelectedForFocus ? 0 : 1}
         className="form-check-input"
-        type={selectType === "multi" ? "checkbox" : "radio"}
+        type="checkbox"
+        onChange={handleSelect}
         checked={isSelected}
-        radioGroup={radioGroup}
-        readOnly
         aria-label={label}
       />
     </div>

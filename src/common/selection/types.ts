@@ -34,9 +34,6 @@ export interface BaseSelectModel {
    */
   mode: SelectMode;
 
-  // TODO: consider excluding this property for grids or getting rid of it
-  // completely. It doesn't make too much sense to have the developer set this
-  // width manually.
   /**
    * The width of the select column. Set via CSS min-width and max-width
    * properties. The column is only shown if mode is set to "column".

@@ -74,7 +74,7 @@ const useGridFocus: (
 
   const gridKeydownHandler: KeyboardEventHandler<HTMLDivElement> = useCallback(
     (event) => {
-      switch (event.code) {
+      switch (event.key) {
         case "ArrowDown": {
           if (effectiveCoords.displayRowIndex !== numRows) {
             setCoords({
@@ -160,6 +160,25 @@ const useGridFocus: (
   );
 
   useEffect(() => {
+    function getElementToFocus() {
+      const cellSelector = `:scope > div > div[display-rowindex="${effectiveCoords.displayRowIndex}"] > div[aria-colindex="${effectiveCoords.ariaColIndex}"]`;
+      if (currentCellIsSortableHeader) {
+        return gridRef.current!.querySelector(
+          cellSelector + " .rbdg-grid-header-button",
+        )!;
+      }
+
+      const cell = gridRef.current!.querySelector(cellSelector)!;
+
+      const input: HTMLInputElement | null =
+        cell.querySelector(":scope > input");
+      if (input && !input.disabled) {
+        return input!;
+      }
+
+      return cell;
+    }
+
     if (!gridRef.current) {
       // Not completely sure when this code can be reached, but it seems like a
       // decent solution to just return. At the worst the user may need to click
@@ -171,16 +190,10 @@ const useGridFocus: (
       return;
     }
 
-    const cellSelector = `:scope > div > div[display-rowindex="${effectiveCoords.displayRowIndex}"] > div[aria-colindex="${effectiveCoords.ariaColIndex}"]`;
-
-    const elToFocus = gridRef.current.querySelector(
-      currentCellIsSortableHeader
-        ? cellSelector + " .rbdg-grid-header-button"
-        : cellSelector,
-    );
+    const elToFocus = getElementToFocus();
 
     if (elToFocus !== document.activeElement) {
-      (elToFocus as HTMLElement).focus({ preventScroll: true });
+      (elToFocus as HTMLElement).focus();
     }
   }, [
     effectiveCoords.ariaColIndex,

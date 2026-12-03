@@ -65,6 +65,7 @@ const Grid: FC<GridProps> = ({
   bodySelectionCellFocusVariant,
   headerSelectionCellVariant,
   headerSelectionCellFocusVariant,
+  editModel,
 }) => {
   const {
     displayRows,
@@ -159,24 +160,28 @@ const Grid: FC<GridProps> = ({
     (id: RowId) => selectedSet.has(id),
     [selectedSet],
   );
-  const headerSelectionInfo: GridHeaderSelectionInfo | undefined =
-    useMemo(() => {
-      if (!selectModel) {
-        return undefined;
-      }
-
-      return {
-        mode: selectModel.mode,
-        selectAllHandler,
-        selectCheckboxState: getSelectionCheckboxState(
-          selectionInfo!,
-          rows.length === 0,
-        ),
-      };
-    }, [rows.length, selectAllHandler, selectModel, selectionInfo]);
-  const bodySelectionInfo: GridBodySelectionInfo | undefined = useMemo(() => {
+  const headerSelectionInfo: GridHeaderSelectionInfo | null = useMemo(() => {
     if (!selectModel) {
-      return undefined;
+      return null;
+    }
+
+    return {
+      type: selectModel.type,
+      mode: selectModel.mode,
+      selectAllHandler,
+      selectCheckboxState: getSelectionCheckboxState(
+        selectionInfo!,
+        rows.length === 0,
+      ),
+      selectColWidth:
+        selectModel.selectColWidth === undefined
+          ? null
+          : selectModel.selectColWidth,
+    };
+  }, [rows.length, selectAllHandler, selectModel, selectionInfo]);
+  const bodySelectionInfo: GridBodySelectionInfo | null = useMemo(() => {
+    if (!selectModel) {
+      return null;
     }
 
     return {
@@ -184,6 +189,10 @@ const Grid: FC<GridProps> = ({
       mode: selectModel.mode,
       getRowIsSelected,
       getToggleHandler,
+      selectColWidth:
+        selectModel.selectColWidth === undefined
+          ? null
+          : selectModel.selectColWidth,
     };
   }, [getRowIsSelected, getToggleHandler, selectModel]);
   const gridId = useId();
@@ -246,6 +255,7 @@ const Grid: FC<GridProps> = ({
         gridId={gridId}
         selectionCellVariant={bodySelectionCellVariant}
         selectionCellFocusVariant={bodySelectionCellFocusVariant}
+        editModel={editModel}
       />
     </div>
   );

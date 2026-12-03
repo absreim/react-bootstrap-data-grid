@@ -21,11 +21,12 @@ const GridHeader: FC<GridHeaderProps> = ({
   selectionCellFocusVariant,
 }) => {
   const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
-    selectionInfo === undefined
+    selectionInfo === null
       ? undefined
       : (event) => {
-          switch (event.code) {
-            case "Space": {
+          console.log("grid header keydown listener");
+          switch (event.key) {
+            case " ": {
               selectionInfo.selectAllHandler();
               break;
             }
@@ -79,9 +80,18 @@ const GridHeader: FC<GridHeaderProps> = ({
       >
         {selectionInfo && selectionInfo.mode !== "row" && (
           <SelectHeaderCell
+            style={
+              selectionInfo.selectColWidth === null
+                ? undefined
+                : getWidthStyles(selectionInfo.selectColWidth)
+            }
+            selectWillDisableInput={
+              selectionInfo.type === "single" &&
+              selectionInfo.selectCheckboxState.indeterminate
+            }
             handleSelectAll={selectionInfo.selectAllHandler}
             checkboxState={selectionInfo.selectCheckboxState}
-            tabIndex={focusColIndex === 1 ? 0 : -1}
+            isSelectedForFocus={focusColIndex === 1}
             className={classNames(
               "rbdg-grid-cell",
               selectionCellVariant && `${CSS_PREFIX}-${selectionCellVariant}`,
@@ -92,6 +102,7 @@ const GridHeader: FC<GridHeaderProps> = ({
                 "z-2": focusColIndex === 1,
               },
             )}
+            enableKeyboardToggling={selectionInfo.mode === "column"}
           />
         )}
         {cols.map((col, index) => {

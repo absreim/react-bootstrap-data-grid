@@ -99,18 +99,18 @@ const Toolbar: FC<ToolbarProps> = ({
       return;
     }
 
-    if (event.code === "ArrowLeft" && currentIndex - 1 < 0) {
+    if (event.key === "ArrowLeft" && currentIndex - 1 < 0) {
       setFocusableOption(enabledOptions[enabledOptions.length - 1]);
       return;
     }
 
-    if (event.code === "ArrowLeft" && currentIndex - 1 >= 0) {
+    if (event.key === "ArrowLeft" && currentIndex - 1 >= 0) {
       setFocusableOption(enabledOptions[currentIndex - 1]);
       return;
     }
 
     if (
-      event.code === "ArrowRight" &&
+      event.key === "ArrowRight" &&
       currentIndex + 1 >= enabledOptions.length
     ) {
       setFocusableOption(enabledOptions[0]);
@@ -118,7 +118,7 @@ const Toolbar: FC<ToolbarProps> = ({
     }
 
     if (
-      event.code === "ArrowRight" &&
+      event.key === "ArrowRight" &&
       currentIndex + 1 < enabledOptions.length
     ) {
       setFocusableOption(enabledOptions[currentIndex + 1]);

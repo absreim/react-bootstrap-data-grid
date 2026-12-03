@@ -20,12 +20,6 @@ export type DisplayMode = "table" | "block";
  */
 export interface TableSpecificProps {
   /**
-   * The edit model of the table. Passing a truthy value enables the
-   * editing feature of the component.
-   */
-  editModel?: EditModel;
-
-  /**
    * The style model of the table. Passing a truthy value enables the
    * developer to customize the CSS classes applied to various elements of the
    * table.
@@ -49,6 +43,12 @@ export interface TableSpecificProps {
    * the pagination feature of the component.
    */
   pagination?: PaginationModel;
+
+  /**
+   * The edit model of the table. Passing a truthy value enables the
+   * editing feature of the component.
+   */
+  editModel?: EditModel;
 }
 
 /**
