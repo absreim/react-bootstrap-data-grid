@@ -29,9 +29,7 @@ export type EditableValue =
 export type EditableCellProps<V extends EditableValue> = {
   editableValue: V;
   editCallback: (value: V) => void;
-  isEditing: boolean;
   formattedValue: string;
-  startEditCallback: () => void;
 } & Pick<
   HTMLAttributes<HTMLDivElement>,
   "style" | "className" | "tabIndex" | "aria-colindex"

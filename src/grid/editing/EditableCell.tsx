@@ -4,7 +4,12 @@ import {
   dateToDatetimeInputStr,
   dateToInputStr,
 } from "../../common";
-import { KeyboardEventHandler, ReactNode } from "react";
+import {
+  KeyboardEventHandler,
+  MouseEventHandler,
+  ReactNode,
+  useState,
+} from "react";
 
 const strToEditableValue: (
   strValue: string,
@@ -38,12 +43,20 @@ const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
     editableValue,
     editCallback,
     formattedValue,
-    isEditing,
     tabIndex,
     className,
     style,
-    startEditCallback,
   } = props;
+  const [isEditing, setIsEditing] = useState(false);
+
+  const onDoubleClick: MouseEventHandler<HTMLDivElement> = () => {
+    if (isEditing) {
+      return;
+    }
+
+    setIsEditing(true);
+  }
+
   const onCellKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
     if (isEditing) {
       return;
@@ -51,7 +64,7 @@ const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
 
     switch (event.code) {
       case "Enter": {
-        startEditCallback();
+        setIsEditing(true);
         return;
       }
       default: {
@@ -69,6 +82,11 @@ const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
             editableValue.type,
           ) as V,
         );
+        setIsEditing(false);
+        return;
+      }
+      case "Escape": {
+        setIsEditing(false);
         return;
       }
       default: {
@@ -116,6 +134,7 @@ const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
 
   return (
     <div
+      onDoubleClick={onDoubleClick}
       onKeyDown={onCellKeyDown}
       role="gridcell"
       tabIndex={tabIndex}
