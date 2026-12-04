@@ -56,11 +56,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
 
     return (
       <SelectBodyCell
-        handleSelect={
-          selectMode === "column"
-            ? toggleHandler
-            : undefined
-        }
+        handleSelect={selectMode === "column" ? toggleHandler : undefined}
         isSelected={rowIsSelected}
         selectType={selectType}
         radioGroup={gridId}
@@ -80,18 +76,19 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
     );
   }
 
-  const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined = selectionInfo
-    ? (event) => {
-        switch (event.code) {
-          case "Space": {
-            selectionInfo.toggleHandler();
-            break;
+  const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
+    selectionInfo
+      ? (event) => {
+          switch (event.code) {
+            case "Space": {
+              selectionInfo.toggleHandler();
+              break;
+            }
+            default:
+              return;
           }
-          default:
-            return;
         }
-      }
-    : undefined;
+      : undefined;
 
   return (
     <div
@@ -101,7 +98,12 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
       aria-selected={selectionInfo ? selectionInfo.rowIsSelected : undefined}
       aria-rowindex={props["aria-rowindex"]}
       className={className}
-      onClick={selectionInfo?.selectMode === "row" || selectionInfo?.selectMode === "both" ? selectionInfo.toggleHandler : undefined}
+      onClick={
+        selectionInfo?.selectMode === "row" ||
+        selectionInfo?.selectMode === "both"
+          ? selectionInfo.toggleHandler
+          : undefined
+      }
       onKeyDown={onKeyDown}
     >
       {getSelectCellContent(
