@@ -4,6 +4,7 @@ import { GridProps } from "./types";
 import { SortedRowsOutput } from "../../common/pipeline/useCombinedPipeline/useSortedRows";
 import { RowId, SelectMode } from "../../common";
 import { CheckboxState } from "../../common/selection/internalTypes";
+import { HTMLAttributes } from "react";
 
 export interface GridHeaderSelectionInfo {
   mode: SelectMode;
@@ -46,7 +47,7 @@ export interface GridHeaderProps {
  *
  * @internal
  */
-export type GridBodyProps = {
+export interface GridBodyProps {
   augFormattedRows: AugFormattedRow[];
   cols: GridProps["cols"];
   rowVariant?: GridProps["bodyRowVariant"];
@@ -62,4 +63,33 @@ export type GridBodyProps = {
    */
   selectionInfo?: GridBodySelectionInfo;
   gridId: string;
-};
+}
+
+export interface GridBodyRowSelectionInfo {
+  selectionCellVariant: GridProps["bodySelectionCellVariant"];
+  selectionCellFocusVariant: GridProps["bodySelectionCellFocusVariant"];
+  rowIsSelected: boolean;
+  toggleHandler: () => void;
+  selectType: GridBodySelectionInfo["type"];
+  selectMode: GridBodySelectionInfo["mode"];
+}
+
+export type GridBodyRowProps = {
+  id: RowId;
+  displayRowIndex: number;
+  displayRowArrayIndex: number;
+  augFormattedRow: AugFormattedRow;
+  cols: GridBodyProps["cols"];
+  focusCoords: FocusCoordinates;
+  cellVariant: GridProps["bodyCellVariant"];
+  cellFocusVariant: GridProps["bodyCellFocusVariant"];
+  gridId: GridBodyProps["gridId"];
+
+  /**
+   * `null` value implies selection is disabled for the grid
+   */
+  selectionInfo: GridBodyRowSelectionInfo | null;
+} & Pick<
+  HTMLAttributes<HTMLDivElement>,
+  "aria-rowindex" | "className"
+>;
