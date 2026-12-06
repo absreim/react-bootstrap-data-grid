@@ -65,6 +65,7 @@ const Grid: FC<GridProps> = ({
   bodySelectionCellFocusVariant,
   headerSelectionCellVariant,
   headerSelectionCellFocusVariant,
+  editModel,
 }) => {
   const {
     displayRows,
@@ -159,10 +160,10 @@ const Grid: FC<GridProps> = ({
     (id: RowId) => selectedSet.has(id),
     [selectedSet],
   );
-  const headerSelectionInfo: GridHeaderSelectionInfo | undefined =
+  const headerSelectionInfo: GridHeaderSelectionInfo | null =
     useMemo(() => {
       if (!selectModel) {
-        return undefined;
+        return null;
       }
 
       return {
@@ -174,9 +175,9 @@ const Grid: FC<GridProps> = ({
         ),
       };
     }, [rows.length, selectAllHandler, selectModel, selectionInfo]);
-  const bodySelectionInfo: GridBodySelectionInfo | undefined = useMemo(() => {
+  const bodySelectionInfo: GridBodySelectionInfo | null = useMemo(() => {
     if (!selectModel) {
-      return undefined;
+      return null;
     }
 
     return {
@@ -246,6 +247,7 @@ const Grid: FC<GridProps> = ({
         gridId={gridId}
         selectionCellVariant={bodySelectionCellVariant}
         selectionCellFocusVariant={bodySelectionCellFocusVariant}
+        editModel={editModel}
       />
     </div>
   );

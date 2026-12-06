@@ -1,11 +1,9 @@
-import { FC, KeyboardEventHandler } from "react";
-import getWidthStyles from "./getWidthStyles";
+import { FC } from "react";
 import classNames from "classnames";
-import { CSS_PREFIX, DEFAULT_COL_WIDTH } from "../../common/constants";
+import { CSS_PREFIX } from "../../common/constants";
 import { GRID_BODY_DATA_TEST_ID } from "../constants";
 import { GridBodyProps, GridBodyRowSelectionInfo } from "./internalTypes";
-import { FormattedRow, RowId } from "../../common";
-import SelectBodyCell from "../selection/SelectBodyCell";
+import { RowId } from "../../common";
 import GridBodyRow from "./GridBodyRow";
 
 const GridBody: FC<GridBodyProps> = ({
@@ -19,6 +17,7 @@ const GridBody: FC<GridBodyProps> = ({
   gridId,
   selectionCellVariant,
   selectionCellFocusVariant,
+  editModel,
 }) => {
   function getRowSelectionInfo(rowId: RowId): GridBodyRowSelectionInfo | null {
     if (!selectionInfo) {
@@ -63,6 +62,9 @@ const GridBody: FC<GridBodyProps> = ({
             cellFocusVariant={cellFocusVariant}
             gridId={gridId}
             selectionInfo={rowSelectionInfo}
+            editCallback={
+              editModel ? editModel.getUpdateCallback(row.id) : null
+            }
           />
         );
       })}

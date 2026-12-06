@@ -1,4 +1,3 @@
-import { EditableCellProps, EditableValue } from "./internalTypes";
 import {
   ColDataTypeStrings,
   dateToDatetimeInputStr,
@@ -10,6 +9,7 @@ import {
   ReactNode,
   useState,
 } from "react";
+import { GridBodyCellProps, EditableValue } from "./internalTypes";
 
 const strToEditableValue: (
   strValue: string,
@@ -38,7 +38,7 @@ const strToEditableValue: (
   }
 };
 
-const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
+const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   const {
     editableValue,
     editCallback,
@@ -55,7 +55,7 @@ const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
     }
 
     setIsEditing(true);
-  }
+  };
 
   const onCellKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
     if (isEditing) {
@@ -73,27 +73,30 @@ const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
     }
   };
 
-  const onInputKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
-    switch (event.code) {
-      case "Enter": {
-        editCallback(
-          strToEditableValue(
-            event.currentTarget.value,
-            editableValue.type,
-          ) as V,
-        );
-        setIsEditing(false);
-        return;
-      }
-      case "Escape": {
-        setIsEditing(false);
-        return;
-      }
-      default: {
-        return;
-      }
-    }
-  };
+  const onInputKeyDown: KeyboardEventHandler<HTMLInputElement> | undefined =
+    editCallback
+      ? (event) => {
+          switch (event.code) {
+            case "Enter": {
+              editCallback(
+                strToEditableValue(
+                  event.currentTarget.value,
+                  editableValue.type,
+                ) as V,
+              );
+              setIsEditing(false);
+              return;
+            }
+            case "Escape": {
+              setIsEditing(false);
+              return;
+            }
+            default: {
+              return;
+            }
+          }
+        }
+      : undefined;
 
   const getCellContents = () => {
     if (!isEditing) {
@@ -147,4 +150,4 @@ const EditableCell = <V extends EditableValue>(props: EditableCellProps<V>) => {
   );
 };
 
-export default EditableCell;
+export default GridBodyCell;

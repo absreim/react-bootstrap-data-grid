@@ -1,5 +1,4 @@
 import {
-  EditModel,
   MainComponentSharedProps,
   PaginationModel,
   StyleModel,
@@ -19,11 +18,6 @@ export type DisplayMode = "table" | "block";
  * @public
  */
 export interface TableSpecificProps {
-  /**
-   * The edit model of the table. Passing a truthy value enables the
-   * editing feature of the component.
-   */
-  editModel?: EditModel;
 
   /**
    * The style model of the table. Passing a truthy value enables the

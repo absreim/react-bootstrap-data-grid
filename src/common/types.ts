@@ -1,6 +1,7 @@
 import { SortModel } from "./sorting/types";
 import { FilterModel } from "./filtering/types";
 import { SelectModel } from "./selection/types";
+import { EditModel } from "./editing/types";
 
 /**
  * Union of all possible column data types.
@@ -178,6 +179,12 @@ export interface MainComponentSharedProps {
    * selection feature of the component.
    */
   selectModel?: SelectModel;
+
+  /**
+   * The edit model of the table. Passing a truthy value enables the
+   * editing feature of the component.
+   */
+  editModel?: EditModel;
 }
 
 /**

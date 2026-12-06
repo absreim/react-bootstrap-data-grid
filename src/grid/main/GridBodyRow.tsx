@@ -1,10 +1,11 @@
-import { GridBodyRowProps } from "./internalTypes";
-import { FC, KeyboardEventHandler } from "react";
+import { EditableValue, GridBodyRowProps } from "./internalTypes";
+import { FC, KeyboardEventHandler, useMemo } from "react";
 import classNames from "classnames";
 import { CSS_PREFIX, DEFAULT_COL_WIDTH } from "../../common/constants";
 import getWidthStyles from "./getWidthStyles";
-import { FormattedRow } from "../../common";
+import { FormattedRow, RowData } from "../../common";
 import SelectBodyCell from "../selection/SelectBodyCell";
+import GridBodyCell from "./GridBodyCell";
 
 const GridBodyRow: FC<GridBodyRowProps> = (props) => {
   const {
@@ -19,6 +20,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
     className,
     gridId,
     selectionInfo,
+    editCallback,
   } = props;
 
   const showSelectCol =
@@ -90,6 +92,15 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
         }
       : undefined;
 
+  const rowData: RowData = useMemo(
+    () =>
+      augFormattedRow.contents.reduce((prev, curr) => {
+        prev[curr.fieldName] = curr.value;
+        return prev;
+      }, {} as RowData),
+    [augFormattedRow.contents],
+  );
+
   return (
     <div
       role="row"
@@ -112,7 +123,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
         augFormattedRow,
       )}
       {augFormattedRow.contents.map((content, index) => {
-        const { formattedValue, width } = content;
+        const { formattedValue, width, fieldName, type, value } = content;
 
         const ariaColIndex = index + 1 + (showSelectCol ? 1 : 0);
         const isFocused =
@@ -129,27 +140,39 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
             index,
             displayRowArrayIndex,
           );
+        const cellEditCallback:
+          | ((editableValue: EditableValue) => void)
+          | null = editCallback
+          ? (editableValue) => {
+              const modifiedRowData: RowData = Object.assign({}, rowData, {
+                [fieldName]: editableValue.value,
+              });
+              editCallback(modifiedRowData);
+            }
+          : null;
 
         return (
-          <div
-            tabIndex={isFocused ? 0 : -1}
-            key={cols[index].name}
-            style={getWidthStyles(width || DEFAULT_COL_WIDTH)}
-            role="gridcell"
-            className={classNames(
-              "rbdg-grid-cell",
-              cellVariantVal && `${CSS_PREFIX}-${cellVariantVal}`,
-              cellFocusVariantVal && `focus-ring-${cellFocusVariantVal}`,
-              {
-                "z-2": isFocused,
-                "rbdg-focusable-cell": isFocused,
-                "rbdg-grid-active": selectionInfo?.rowIsSelected,
-              },
-            )}
-            aria-colindex={ariaColIndex}
-          >
-            {formattedValue}
-          </div>
+          <>
+            <GridBodyCell
+              editableValue={{ type, value } as EditableValue}
+              editCallback={cellEditCallback}
+              formattedValue={formattedValue}
+              tabIndex={isFocused ? 0 : -1}
+              key={cols[index].name}
+              style={getWidthStyles(width || DEFAULT_COL_WIDTH)}
+              className={classNames(
+                "rbdg-grid-cell",
+                cellVariantVal && `${CSS_PREFIX}-${cellVariantVal}`,
+                cellFocusVariantVal && `focus-ring-${cellFocusVariantVal}`,
+                {
+                  "z-2": isFocused,
+                  "rbdg-focusable-cell": isFocused,
+                  "rbdg-grid-active": selectionInfo?.rowIsSelected,
+                },
+              )}
+              aria-colindex={ariaColIndex}
+            />
+          </>
         );
       })}
     </div>

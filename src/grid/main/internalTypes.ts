@@ -2,7 +2,7 @@ import { AugFormattedRow } from "../../common/internalTypes";
 import { FocusCoordinates } from "../focus/internalTypes";
 import { GridProps } from "./types";
 import { SortedRowsOutput } from "../../common/pipeline/useCombinedPipeline/useSortedRows";
-import { RowId, SelectMode } from "../../common";
+import { RowData, RowId, SelectMode } from "../../common";
 import { CheckboxState } from "../../common/selection/internalTypes";
 import { HTMLAttributes } from "react";
 
@@ -27,19 +27,19 @@ export interface GridBodySelectionInfo {
 export interface GridHeaderProps {
   cols: GridProps["cols"];
   vertScrollable: boolean;
-  rowVariant?: GridProps["headerRowVariant"];
-  cellVariant?: GridProps["headerCellVariant"];
+  rowVariant: GridProps["headerRowVariant"];
+  cellVariant: GridProps["headerCellVariant"];
   focusColIndex: number | null;
-  cellFocusVariant?: GridProps["headerCellFocusVariant"];
+  cellFocusVariant: GridProps["headerCellFocusVariant"];
   sortInfo: Omit<SortedRowsOutput, "sortedRows">;
-  selectionCellVariant?: GridProps["headerSelectionCellVariant"];
-  selectionCellFocusVariant?: GridProps["headerSelectionCellFocusVariant"];
+  selectionCellVariant: GridProps["headerSelectionCellVariant"];
+  selectionCellFocusVariant: GridProps["headerSelectionCellFocusVariant"];
 
   /**
    * `undefined` value for ths prop means that selection is disabled for the
    * grid.
    */
-  selectionInfo?: GridHeaderSelectionInfo;
+  selectionInfo: GridHeaderSelectionInfo | null;
 }
 
 /**
@@ -50,19 +50,20 @@ export interface GridHeaderProps {
 export interface GridBodyProps {
   augFormattedRows: AugFormattedRow[];
   cols: GridProps["cols"];
-  rowVariant?: GridProps["bodyRowVariant"];
-  cellVariant?: GridProps["bodyCellVariant"];
+  rowVariant: GridProps["bodyRowVariant"];
+  cellVariant: GridProps["bodyCellVariant"];
   focusCoords: FocusCoordinates;
-  cellFocusVariant?: GridProps["bodyCellFocusVariant"];
-  selectionCellVariant?: GridProps["bodySelectionCellVariant"];
-  selectionCellFocusVariant?: GridProps["bodySelectionCellFocusVariant"];
+  cellFocusVariant: GridProps["bodyCellFocusVariant"];
+  selectionCellVariant: GridProps["bodySelectionCellVariant"];
+  selectionCellFocusVariant: GridProps["bodySelectionCellFocusVariant"];
 
   /**
    * `undefined` value for ths prop means that selection is disabled for the
    * grid.
    */
-  selectionInfo?: GridBodySelectionInfo;
+  selectionInfo: GridBodySelectionInfo | null;
   gridId: string;
+  editModel: GridProps["editModel"];
 }
 
 export interface GridBodyRowSelectionInfo {
@@ -89,7 +90,40 @@ export type GridBodyRowProps = {
    * `null` value implies selection is disabled for the grid
    */
   selectionInfo: GridBodyRowSelectionInfo | null;
+  editCallback: ((rowData: RowData) => void) | null;
+} & Pick<HTMLAttributes<HTMLDivElement>, "aria-rowindex" | "className">;
+
+export interface StringValue {
+  type: "string";
+  value: string;
+}
+
+export interface NumberValue {
+  type: "number";
+  value: number;
+}
+
+export interface DateValue {
+  type: "date";
+  value: Date;
+}
+
+export type DatetimeValue = {
+  type: "datetime";
+  value: Date;
+};
+
+export type EditableValue =
+  | StringValue
+  | NumberValue
+  | DateValue
+  | DatetimeValue;
+
+export type GridBodyCellProps<V extends EditableValue> = {
+  editableValue: V;
+  editCallback: ((value: V) => void) | null;
+  formattedValue: string;
 } & Pick<
   HTMLAttributes<HTMLDivElement>,
-  "aria-rowindex" | "className"
+  "style" | "className" | "tabIndex" | "aria-colindex"
 >;
