@@ -114,3 +114,9 @@ export function getRadioGroup(
     </fieldset>
   );
 }
+
+export const selectModeOptions: Record<string, string> = {
+  row: "Row",
+  column: "Column",
+  both: "Both",
+};

@@ -152,27 +152,25 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
           : null;
 
         return (
-          <>
-            <GridBodyCell
-              editableValue={{ type, value } as EditableValue}
-              editCallback={cellEditCallback}
-              formattedValue={formattedValue}
-              tabIndex={isFocused ? 0 : -1}
-              key={cols[index].name}
-              style={getWidthStyles(width || DEFAULT_COL_WIDTH)}
-              className={classNames(
-                "rbdg-grid-cell",
-                cellVariantVal && `${CSS_PREFIX}-${cellVariantVal}`,
-                cellFocusVariantVal && `focus-ring-${cellFocusVariantVal}`,
-                {
-                  "z-2": isFocused,
-                  "rbdg-focusable-cell": isFocused,
-                  "rbdg-grid-active": selectionInfo?.rowIsSelected,
-                },
-              )}
-              aria-colindex={ariaColIndex}
-            />
-          </>
+          <GridBodyCell
+            editableValue={{ type, value } as EditableValue}
+            editCallback={cellEditCallback}
+            formattedValue={formattedValue}
+            tabIndex={isFocused ? 0 : -1}
+            key={cols[index].name}
+            style={getWidthStyles(width || DEFAULT_COL_WIDTH)}
+            className={classNames(
+              "rbdg-grid-cell",
+              cellVariantVal && `${CSS_PREFIX}-${cellVariantVal}`,
+              cellFocusVariantVal && `focus-ring-${cellFocusVariantVal}`,
+              {
+                "z-2": isFocused,
+                "rbdg-focusable-cell": isFocused,
+                "rbdg-grid-active": selectionInfo?.rowIsSelected,
+              },
+            )}
+            aria-colindex={ariaColIndex}
+          />
         );
       })}
     </div>
