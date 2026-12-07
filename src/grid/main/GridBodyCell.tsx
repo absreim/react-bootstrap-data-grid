@@ -38,6 +38,10 @@ const strToEditableValue: (
   }
 };
 
+// TODO: fix known issues
+// - For both double-clicking and pressing Enter to start editing, focus remains on the cell rather than the newly created input element
+// - Typing text with a Spacebar causes row selection to go off
+// - Input elements cause rows to increase in height. Investigate this behavior, decide on a design, and implement it.
 const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   const {
     editableValue,
