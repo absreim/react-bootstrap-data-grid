@@ -21,7 +21,7 @@ const GridHeader: FC<GridHeaderProps> = ({
   selectionCellFocusVariant,
 }) => {
   const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
-    selectionInfo === undefined
+    selectionInfo === null
       ? undefined
       : (event) => {
           switch (event.code) {

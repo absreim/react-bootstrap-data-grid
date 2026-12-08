@@ -123,7 +123,9 @@ export type GridBodyCellProps<V extends EditableValue> = {
   editableValue: V;
   editCallback: ((value: V) => void) | null;
   formattedValue: string;
+  isFocused: boolean;
+  inputId: string;
 } & Pick<
   HTMLAttributes<HTMLDivElement>,
-  "style" | "className" | "tabIndex" | "aria-colindex"
+  "style" | "className" | "aria-colindex"
 >;

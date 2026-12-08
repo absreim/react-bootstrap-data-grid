@@ -7,6 +7,8 @@ import {
   KeyboardEventHandler,
   MouseEventHandler,
   ReactNode,
+  useEffect,
+  useRef,
   useState,
 } from "react";
 import { GridBodyCellProps, EditableValue } from "./internalTypes";
@@ -38,18 +40,15 @@ const strToEditableValue: (
   }
 };
 
-// TODO: fix known issues
-// - For both double-clicking and pressing Enter to start editing, focus remains on the cell rather than the newly created input element
-// - Typing text with a Spacebar causes row selection to go off
-// - Input elements cause rows to increase in height. Investigate this behavior, decide on a design, and implement it.
 const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   const {
     editableValue,
     editCallback,
     formattedValue,
-    tabIndex,
     className,
     style,
+    isFocused,
+    inputId,
   } = props;
   const [isEditing, setIsEditing] = useState(false);
 
@@ -80,6 +79,7 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   const onInputKeyDown: KeyboardEventHandler<HTMLInputElement> | undefined =
     editCallback
       ? (event) => {
+          event.stopPropagation();
           switch (event.code) {
             case "Enter": {
               editCallback(
@@ -112,6 +112,8 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
       defaultValue: string | number,
     ) => ReactNode = (type, defaultValue) => (
       <input
+        id={inputId}
+        tabIndex={isFocused ? 0 : -1}
         onKeyDown={onInputKeyDown}
         className="form-control"
         type={type}
@@ -139,12 +141,25 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
     }
   };
 
+  const cellRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (isEditing) {
+      const input: HTMLInputElement =
+        cellRef.current!.querySelector(":scope > input")!;
+      input.focus();
+      return;
+    }
+
+    cellRef.current!.focus();
+  }, [isEditing]);
+
   return (
     <div
+      ref={cellRef}
       onDoubleClick={onDoubleClick}
       onKeyDown={onCellKeyDown}
       role="gridcell"
-      tabIndex={tabIndex}
+      tabIndex={isFocused && !isEditing ? 0 : -1}
       className={className}
       style={style}
       aria-colindex={props["aria-colindex"]}

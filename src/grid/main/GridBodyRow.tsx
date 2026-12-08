@@ -101,6 +101,25 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
     [augFormattedRow.contents],
   );
 
+  const onClick = useMemo(() => {
+    if (!selectionInfo) {
+      return undefined;
+    }
+
+    if (selectionInfo.selectMode === "column") {
+      return undefined;
+    }
+
+    // Double-clicking to start editing causes the selection to toggle twice,
+    // resulting in a bad user experience.
+    // In this case, row selection via the keyboard still works.
+    if (editCallback) {
+      return undefined;
+    }
+
+    return selectionInfo.toggleHandler;
+  }, [editCallback, selectionInfo])
+
   return (
     <div
       role="row"
@@ -109,12 +128,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
       aria-selected={selectionInfo ? selectionInfo.rowIsSelected : undefined}
       aria-rowindex={props["aria-rowindex"]}
       className={className}
-      onClick={
-        selectionInfo?.selectMode === "row" ||
-        selectionInfo?.selectMode === "both"
-          ? selectionInfo.toggleHandler
-          : undefined
-      }
+      onClick={onClick}
       onKeyDown={onKeyDown}
     >
       {getSelectCellContent(
@@ -153,10 +167,11 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
 
         return (
           <GridBodyCell
+            inputId={`${gridId}-${props["aria-rowindex"]}-${ariaColIndex}-input`}
             editableValue={{ type, value } as EditableValue}
             editCallback={cellEditCallback}
             formattedValue={formattedValue}
-            tabIndex={isFocused ? 0 : -1}
+            isFocused={isFocused}
             key={cols[index].name}
             style={getWidthStyles(width || DEFAULT_COL_WIDTH)}
             className={classNames(
