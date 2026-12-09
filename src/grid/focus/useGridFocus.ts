@@ -158,6 +158,7 @@ const useGridFocus: (
       numRows,
     ],
   );
+
   useEffect(() => {
     function getElementToFocus() {
       const cellSelector = `:scope > div > div[display-rowindex="${effectiveCoords.displayRowIndex}"] > div[aria-colindex="${effectiveCoords.ariaColIndex}"]`;

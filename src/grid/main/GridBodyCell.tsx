@@ -52,33 +52,37 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   } = props;
   const [isEditing, setIsEditing] = useState(false);
 
-  const onDoubleClick: MouseEventHandler<HTMLDivElement> = () => {
+  const onDoubleClick: MouseEventHandler<HTMLDivElement> | undefined = editCallback ? () => {
     if (isEditing) {
       return;
     }
 
     setIsEditing(true);
-  };
+  } : undefined;
 
-  const onCellKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
-    if (isEditing) {
-      return;
-    }
+  const onCellKeyDown: KeyboardEventHandler<HTMLInputElement> | undefined =
+    editCallback
+      ? (event) => {
+          if (isEditing) {
+            return;
+          }
 
-    switch (event.code) {
-      case "Enter": {
-        setIsEditing(true);
-        return;
-      }
-      default: {
-        return;
-      }
-    }
-  };
+          switch (event.code) {
+            case "Enter": {
+              setIsEditing(true);
+              return;
+            }
+            default: {
+              return;
+            }
+          }
+        }
+      : undefined;
 
   const onInputKeyDown: KeyboardEventHandler<HTMLInputElement> | undefined =
     editCallback
       ? (event) => {
+          console.log("input handler fired");
           event.stopPropagation();
           switch (event.code) {
             case "Enter": {
