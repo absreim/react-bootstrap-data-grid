@@ -95,8 +95,13 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
       ? (event) => {
           switch (event.code) {
             case "Space": {
+
+              if ((event.target as HTMLElement).tagName === "INPUT") {
+                return;
+              }
+
               selectionInfo.toggleHandler();
-              break;
+              return;
             }
             default:
               return;
@@ -119,6 +124,10 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
     }
 
     if (selectionInfo.selectMode === "column") {
+      return undefined;
+    }
+
+    if (selectionInfo.selectMode === "both" && editCallback) {
       return undefined;
     }
 
