@@ -56,9 +56,21 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
       selectionCellFocusVariant(row, displayRowArrayIndex);
     const ariaRowIndex = row.prePaginationIndex + 2;
 
+    function getHandleSelect() {
+      if (selectMode === "column") {
+        return toggleHandler;
+      }
+
+      if (selectMode === "both" && editCallback) {
+        return toggleHandler;
+      }
+
+      return undefined;
+    }
+
     return (
       <SelectBodyCell
-        handleSelect={selectMode === "column" ? toggleHandler : undefined}
+        handleSelect={getHandleSelect()}
         isSelected={rowIsSelected}
         selectType={selectType}
         radioGroup={gridId}
@@ -185,6 +197,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
               },
             )}
             aria-colindex={ariaColIndex}
+            aria-rowindex={props["aria-rowindex"]}
           />
         );
       })}

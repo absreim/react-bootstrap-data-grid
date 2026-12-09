@@ -52,13 +52,16 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   } = props;
   const [isEditing, setIsEditing] = useState(false);
 
-  const onDoubleClick: MouseEventHandler<HTMLDivElement> | undefined = editCallback ? () => {
-    if (isEditing) {
-      return;
-    }
+  const onDoubleClick: MouseEventHandler<HTMLDivElement> | undefined =
+    editCallback
+      ? () => {
+          if (isEditing) {
+            return;
+          }
 
-    setIsEditing(true);
-  } : undefined;
+          setIsEditing(true);
+        }
+      : undefined;
 
   const onCellKeyDown: KeyboardEventHandler<HTMLInputElement> | undefined =
     editCallback
@@ -122,6 +125,7 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
         className="form-control"
         type={type}
         defaultValue={defaultValue}
+        aria-label={`Row ${props["aria-rowindex"]}, Column ${props["aria-colindex"]}`}
       />
     );
 

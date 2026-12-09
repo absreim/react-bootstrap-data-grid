@@ -127,5 +127,5 @@ export type GridBodyCellProps<V extends EditableValue> = {
   inputId: string;
 } & Pick<
   HTMLAttributes<HTMLDivElement>,
-  "style" | "className" | "aria-colindex"
+  "style" | "className" | "aria-colindex" | "aria-rowindex"
 >;
