@@ -148,6 +148,7 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
     }
   };
 
+  // TODO: fix behavior where every single cell tries to focus on render
   const cellRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (isEditing) {

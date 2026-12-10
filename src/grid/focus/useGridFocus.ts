@@ -20,6 +20,8 @@ export interface GridFocusOutput {
   gridKeydownHandler: KeyboardEventHandler<HTMLDivElement>;
 }
 
+// TODO: make selection inputs visual only and prevent this hook from
+// focusing on them, instead focusing on the enclosing cell
 const useGridFocus: (
   gridRef: RefObject<HTMLDivElement | null>,
   numRows: number, // Number that includes the header row
@@ -162,7 +164,6 @@ const useGridFocus: (
   useEffect(() => {
     function getElementToFocus() {
       const cellSelector = `:scope > div > div[display-rowindex="${effectiveCoords.displayRowIndex}"] > div[aria-colindex="${effectiveCoords.ariaColIndex}"]`;
-
       if (currentCellIsSortableHeader) {
         return gridRef.current!.querySelector(
           cellSelector + " .rbdg-grid-header-button",
