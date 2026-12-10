@@ -85,7 +85,6 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   const onInputKeyDown: KeyboardEventHandler<HTMLInputElement> | undefined =
     editCallback
       ? (event) => {
-          console.log("input handler fired");
           event.stopPropagation();
           switch (event.code) {
             case "Enter": {

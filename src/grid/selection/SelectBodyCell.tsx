@@ -8,7 +8,6 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
   cellHandlersAreEnabled,
   className,
   tabIndex,
-  radioGroup,
   label,
 }) => {
   const onCellKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
@@ -36,21 +35,6 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
     handleSelect();
   } : undefined;
 
-  const onInputKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
-    switch (event.code) {
-      case "Space": {
-        // onChange event fires only if the radio is not checked
-        if (isSelected) {
-          console.log("input key down fired and isSelected")
-          handleSelect();
-        }
-        return;
-      }
-      default:
-        return;
-    }
-  }
-
   return (
     <div
       role="gridcell"
@@ -63,14 +47,9 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
       <input
         tabIndex={-1}
         className="form-check-input"
-        type={selectType === "multi" ? "checkbox" : "radio"}
-        onChange={() => {
-          console.log("changed")
-          handleSelect();
-        }}
+        type="checkbox"
+        onChange={handleSelect}
         checked={isSelected}
-        radioGroup={radioGroup}
-        onKeyDown={onInputKeyDown}
         aria-label={label}
       />
     </div>

@@ -16,6 +16,10 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   const onKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
     switch (event.code) {
       case "Space": {
+        if (event.target !== event.currentTarget) {
+          return;
+        }
+
         handleSelectAll();
         break;
       }
@@ -42,7 +46,7 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
         disabled={disabled}
         aria-label={description}
         title={description}
-        readOnly
+        onChange={() => {}}
       />
     </div>
   );

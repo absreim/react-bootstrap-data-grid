@@ -68,7 +68,6 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
         handleSelect={toggleHandler}
         isSelected={rowIsSelected}
         selectType={selectType}
-        radioGroup={gridId}
         tabIndex={isFocused ? 0 : -1}
         className={classNames(
           "rbdg-grid-cell",
@@ -105,7 +104,6 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
       return;
     }
 
-    console.log("context-aware toggler toggling")
     toggleFunction();
   }, [selectColInputLabel]);
 

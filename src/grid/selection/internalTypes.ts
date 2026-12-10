@@ -6,7 +6,6 @@ export type SelectBodyCellProps = {
   isSelected: boolean;
   cellHandlersAreEnabled: boolean;
   selectType: "single" | "multi";
-  radioGroup: string;
   label: string;
 } & Pick<HTMLAttributes<HTMLDivElement>, "className" | "tabIndex">;
 

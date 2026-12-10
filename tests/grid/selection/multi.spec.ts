@@ -238,7 +238,12 @@ test.beforeEach(async ({ page }) => {
       await expect(stringColHeaderCell).toBeFocused();
 
       await page.keyboard.press("ArrowLeft");
+      const deselectAllCheck = page.getByRole("checkbox", { name: "Deselect all rows" });
+      await expect(deselectAllCheck).toBeFocused();
+
       await page.keyboard.press("Space");
+      const selectAllCheck = page.getByRole("checkbox", { name: "Select all rows" });
+      await expect(selectAllCheck).not.toBeChecked();
 
       await expect(row17).toHaveAttribute("aria-selected", "false");
       await expect(row18).toHaveAttribute("aria-selected", "false");
