@@ -2,8 +2,9 @@ import { HTMLAttributes } from "react";
 import { CheckboxState } from "../../common/selection/internalTypes";
 
 export type SelectBodyCellProps = {
-  handleSelect?: () => void;
+  handleSelect: () => void;
   isSelected: boolean;
+  cellHandlersAreEnabled: boolean;
   selectType: "single" | "multi";
   radioGroup: string;
   label: string;

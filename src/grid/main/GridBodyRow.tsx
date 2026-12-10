@@ -1,5 +1,5 @@
 import { EditableValue, GridBodyRowProps } from "./internalTypes";
-import { FC, KeyboardEventHandler, useMemo } from "react";
+import { FC, KeyboardEventHandler, MouseEventHandler, useCallback, useMemo } from "react";
 import classNames from "classnames";
 import { CSS_PREFIX, DEFAULT_COL_WIDTH } from "../../common/constants";
 import getWidthStyles from "./getWidthStyles";
@@ -26,6 +26,9 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
   const showSelectCol =
     selectionInfo?.selectMode === "column" ||
     selectionInfo?.selectMode === "both";
+
+  const ariaRowIndex = augFormattedRow.prePaginationIndex + 2;
+  const selectColInputLabel = `Select row ${ariaRowIndex}`;
 
   function getSelectCellContent(
     displayRowIndex: number,
@@ -54,23 +57,15 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
     const cellFocusVariantVal =
       selectionCellFocusVariant &&
       selectionCellFocusVariant(row, displayRowArrayIndex);
-    const ariaRowIndex = row.prePaginationIndex + 2;
 
-    function getHandleSelect() {
-      if (selectMode === "column") {
-        return toggleHandler;
-      }
-
-      if (selectMode === "both" && editCallback) {
-        return toggleHandler;
-      }
-
-      return undefined;
-    }
+    const cellHandlersAreEnabled =
+      selectMode === "column" ||
+      (selectMode === "both" && editCallback !== null);
 
     return (
       <SelectBodyCell
-        handleSelect={getHandleSelect()}
+        cellHandlersAreEnabled={cellHandlersAreEnabled}
+        handleSelect={toggleHandler}
         isSelected={rowIsSelected}
         selectType={selectType}
         radioGroup={gridId}
@@ -85,29 +80,10 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
             "rbdg-grid-active": rowIsSelected,
           },
         )}
-        label={`Select row ${ariaRowIndex}`}
+        label={selectColInputLabel}
       />
     );
   }
-
-  const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
-    selectionInfo
-      ? (event) => {
-          switch (event.code) {
-            case "Space": {
-
-              if ((event.target as HTMLElement).tagName === "INPUT") {
-                return;
-              }
-
-              selectionInfo.toggleHandler();
-              return;
-            }
-            default:
-              return;
-          }
-        }
-      : undefined;
 
   const rowData: RowData = useMemo(
     () =>
@@ -118,16 +94,27 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
     [augFormattedRow.contents],
   );
 
+  const checkboxAwareToggleSelection: (
+    target: HTMLElement,
+    toggleFunction: () => void,
+  ) => void = useCallback((target, toggleFunction) => {
+    if (
+      target.tagName === "INPUT" &&
+      target.getAttribute("aria-label") === selectColInputLabel
+    ) {
+      return;
+    }
+
+    console.log("context-aware toggler toggling")
+    toggleFunction();
+  }, [selectColInputLabel]);
+
   const onClick = useMemo(() => {
     if (!selectionInfo) {
       return undefined;
     }
 
     if (selectionInfo.selectMode === "column") {
-      return undefined;
-    }
-
-    if (selectionInfo.selectMode === "both" && editCallback) {
       return undefined;
     }
 
@@ -138,8 +125,33 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
       return undefined;
     }
 
-    return selectionInfo.toggleHandler;
-  }, [editCallback, selectionInfo])
+    return ((event) =>
+      checkboxAwareToggleSelection(
+        event.target as HTMLElement,
+        selectionInfo.toggleHandler,
+      )) as MouseEventHandler<HTMLDivElement>;
+  }, [checkboxAwareToggleSelection, editCallback, selectionInfo]);
+
+  const onKeyDown = useMemo(() => {
+    if (!selectionInfo) {
+      return undefined;
+    }
+
+    if (selectionInfo.selectMode === "column") {
+      return undefined;
+    }
+
+    return ((event) => {
+      if (event.code !== "Space") {
+        return;
+      }
+      checkboxAwareToggleSelection(
+        event.target as HTMLElement,
+        selectionInfo.toggleHandler,
+      );
+    }) as KeyboardEventHandler<HTMLDivElement>;
+
+  }, [checkboxAwareToggleSelection, selectionInfo])
 
   return (
     <div

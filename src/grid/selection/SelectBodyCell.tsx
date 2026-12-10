@@ -1,22 +1,22 @@
-import { FC, KeyboardEventHandler } from "react";
+import { FC, KeyboardEventHandler, MouseEventHandler } from "react";
 import { SelectBodyCellProps } from "./internalTypes";
 
 const SelectBodyCell: FC<SelectBodyCellProps> = ({
   selectType,
   isSelected,
   handleSelect,
+  cellHandlersAreEnabled,
   className,
   tabIndex,
   radioGroup,
   label,
 }) => {
-  const onKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
-    handleSelect === undefined
-      ? undefined
-      : (event) => {
-        if (event.target !== event.currentTarget) {
-          return;
-        }
+  const onCellKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
+    cellHandlersAreEnabled
+      ? (event) => {
+          if (event.target !== event.currentTarget) {
+            return;
+          }
 
           switch (event.code) {
             case "Space": {
@@ -26,42 +26,62 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
             default:
               return;
           }
-        };
+        } : undefined;
+
+  const onCellClick: MouseEventHandler<HTMLDivElement> | undefined = cellHandlersAreEnabled ? (event) => {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+
+    handleSelect();
+  } : undefined;
+
+  const onInputKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
+    switch (event.code) {
+      case "Space": {
+        // onChange event fires only if the radio is not checked
+        if (isSelected) {
+          console.log("input key down fired and isSelected")
+          handleSelect();
+        }
+        return;
+      }
+      default:
+        return;
+    }
+  }
 
   return (
     <div
       role="gridcell"
       className={className}
       tabIndex={tabIndex}
-      onClick={(event) => {
-        if (handleSelect) {
-          handleSelect();
-        }
-      }}
-      onKeyDown={onKeyDown}
+      onClick={onCellClick}
+      onKeyDown={onCellKeyDown}
       aria-colindex={1}
     >
       <input
         tabIndex={-1}
         className="form-check-input"
         type={selectType === "multi" ? "checkbox" : "radio"}
-        onChange={() => {}}
+        onChange={() => {
+          console.log("changed")
+          handleSelect();
+        }}
         checked={isSelected}
-        onClick={() => {console.log("clicked")}}
         radioGroup={radioGroup}
+        onKeyDown={onInputKeyDown}
         aria-label={label}
       />
     </div>
   );
 };
 
-// TODO: fix bugs
-// - clicking on the input causes the input to be focused and arrow keys do not cause focus to shift to adjacent cells
-// - under some circumstances, using space bar to toggle the input causes the toggle behavior to malfunction
-// A potential solution is to make the input presentational only and unfocusable
-// It may also be possible to allow the input to remain as a focusable element
-//
-// Findings: it turns out that if a radio button is already checked, pressing space bar when the radio is focused
-// does not trigger the click handler
+// TODO: it turns out that using the keyboard on to select an already checked radio button causes multiple handlers to
+// fire, and those handlers undo each other.
+// The solution may be to have the handler function set to the state to the same value
+// so that they don't interfere with each other.
+
+// Alternatively, we can just change the design to have radio buttons work as expected.
 
 export default SelectBodyCell;

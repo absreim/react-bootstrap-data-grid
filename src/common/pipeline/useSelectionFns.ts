@@ -155,7 +155,6 @@ const useSelectionFns: (
   // Like getRowSelectHandler, but also works when the mode is `"column"`.
   // Useful if column selection is enforced externally.
   const getToggleHandler: (rowId: RowId) => () => void = (rowId) => () => {
-    console.log("called")
     if (selectedSet.has(rowId)) {
       getDeselectHandler(rowId)();
       return;
