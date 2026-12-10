@@ -52,6 +52,11 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   } = props;
   const [isEditing, setIsEditing] = useState(false);
 
+  const stopEditing: () => void = () => {
+    setIsEditing(false);
+    cellRef.current!.focus();
+  }
+
   const onDoubleClick: MouseEventHandler<HTMLDivElement> | undefined =
     editCallback
       ? () => {
@@ -94,11 +99,11 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
                   editableValue.type,
                 ) as V,
               );
-              setIsEditing(false);
+              stopEditing();
               return;
             }
             case "Escape": {
-              setIsEditing(false);
+              stopEditing();
               return;
             }
             default: {
@@ -148,17 +153,18 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
     }
   };
 
-  // TODO: fix behavior where every single cell tries to focus on render
   const cellRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if ((!cellRef.current!.contains(document.activeElement))) {
+      return;
+    }
+
     if (isEditing) {
       const input: HTMLInputElement =
         cellRef.current!.querySelector(":scope > input")!;
       input.focus();
       return;
     }
-
-    cellRef.current!.focus();
   }, [isEditing]);
 
   return (
