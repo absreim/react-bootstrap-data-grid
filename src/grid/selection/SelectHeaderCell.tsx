@@ -16,6 +16,7 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   }, [indeterminate]);
 
   const onKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
+    console.log("pressed")
     switch (event.code) {
       case "Space": {
         if (event.target !== event.currentTarget) {
@@ -39,7 +40,9 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   }
 
   const inputOnClick = () => {
+    console.log("clicked")
     if (selectWillDisableInput) {
+      console.log("focusing")
       cellRef.current!.focus();
     }
   }
@@ -63,8 +66,7 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
         disabled={disabled}
         aria-label={description}
         title={description}
-        onChange={() => {}}
-        onClick={inputOnClick}
+        onChange={inputOnClick}
       />
     </div>
   );
@@ -72,5 +74,7 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
 
 // TODO: adjust variant styling to work when focus is on input
 // TODO: change all keyboard handlers to use key rather than code
+// TODO: find out why onClick and onChange doesn't fire for keyboard inputs
+// when select type is "single"
 
 export default SelectHeaderCell;
