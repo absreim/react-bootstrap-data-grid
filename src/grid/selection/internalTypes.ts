@@ -7,9 +7,12 @@ export type SelectBodyCellProps = {
   cellHandlersAreEnabled: boolean;
   selectType: "single" | "multi";
   label: string;
-} & Pick<HTMLAttributes<HTMLDivElement>, "className" | "tabIndex">;
+  isSelectedForFocus: boolean;
+} & Pick<HTMLAttributes<HTMLDivElement>, "className">;
 
 export type SelectHeaderCellProps = {
   handleSelectAll: () => void;
   checkboxState: CheckboxState;
-} & Pick<HTMLAttributes<HTMLDivElement>, "className" | "tabIndex">;
+  isSelectedForFocus: boolean;
+  selectWillDisableInput: boolean;
+} & Pick<HTMLAttributes<HTMLDivElement>, "className" >;

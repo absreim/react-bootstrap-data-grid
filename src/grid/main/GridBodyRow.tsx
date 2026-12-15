@@ -68,7 +68,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
         handleSelect={toggleHandler}
         isSelected={rowIsSelected}
         selectType={selectType}
-        tabIndex={isFocused ? 0 : -1}
+        isSelectedForFocus={isFocused}
         className={classNames(
           "rbdg-grid-cell",
           cellVariantVal && `${CSS_PREFIX}-${cellVariantVal}`,

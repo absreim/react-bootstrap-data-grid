@@ -2,12 +2,11 @@ import { FC, KeyboardEventHandler, MouseEventHandler } from "react";
 import { SelectBodyCellProps } from "./internalTypes";
 
 const SelectBodyCell: FC<SelectBodyCellProps> = ({
-  selectType,
   isSelected,
   handleSelect,
   cellHandlersAreEnabled,
   className,
-  tabIndex,
+  isSelectedForFocus,
   label,
 }) => {
   const onCellKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
@@ -39,13 +38,13 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
     <div
       role="gridcell"
       className={className}
-      tabIndex={tabIndex}
+      tabIndex={-1}
       onClick={onCellClick}
       onKeyDown={onCellKeyDown}
       aria-colindex={1}
     >
       <input
-        tabIndex={-1}
+        tabIndex={isSelectedForFocus ? 0 : 1}
         className="form-check-input"
         type="checkbox"
         onChange={handleSelect}
@@ -56,11 +55,6 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
   );
 };
 
-// TODO: it turns out that using the keyboard on to select an already checked radio button causes multiple handlers to
-// fire, and those handlers undo each other.
-// The solution may be to have the handler function set to the state to the same value
-// so that they don't interfere with each other.
-
-// Alternatively, we can just change the design to have radio buttons work as expected.
+// TODO: adjust variant styling to work when focus is on input
 
 export default SelectBodyCell;

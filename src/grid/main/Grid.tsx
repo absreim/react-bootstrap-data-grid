@@ -167,6 +167,7 @@ const Grid: FC<GridProps> = ({
       }
 
       return {
+        type: selectModel.type,
         mode: selectModel.mode,
         selectAllHandler,
         selectCheckboxState: getSelectionCheckboxState(

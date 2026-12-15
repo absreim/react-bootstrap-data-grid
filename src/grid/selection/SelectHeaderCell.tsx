@@ -1,12 +1,14 @@
-import { FC, KeyboardEventHandler, useEffect, useRef } from "react";
+import { FC, KeyboardEventHandler, PointerEventHandler, useEffect, useRef } from "react";
 import { SelectHeaderCellProps } from "./internalTypes";
 
 const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   handleSelectAll,
   checkboxState: { indeterminate, checked, disabled, description },
   className,
-  tabIndex,
+  isSelectedForFocus,
+  selectWillDisableInput,
 }) => {
+  const cellRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -28,17 +30,32 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
     }
   };
 
+  const onClick: PointerEventHandler<HTMLDivElement> = (event) => {
+    if (event.nativeEvent.pointerType === "") {
+      return;
+    }
+
+    handleSelectAll();
+  }
+
+  const inputOnClick = () => {
+    if (selectWillDisableInput) {
+      cellRef.current!.focus();
+    }
+  }
+
   return (
     <div
+      ref={cellRef}
       role="columnheader"
       className={className}
-      tabIndex={tabIndex}
+      tabIndex={isSelectedForFocus && disabled ? 0 : -1}
       onKeyDown={onKeyDown}
-      onClick={handleSelectAll}
+      onClick={onClick}
       aria-colindex={1}
     >
       <input
-        tabIndex={-1}
+        tabIndex={isSelectedForFocus && !disabled ? 0 : -1}
         className="form-check-input"
         type="checkbox"
         ref={inputRef}
@@ -47,9 +64,13 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
         aria-label={description}
         title={description}
         onChange={() => {}}
+        onClick={inputOnClick}
       />
     </div>
   );
 };
+
+// TODO: adjust variant styling to work when focus is on input
+// TODO: change all keyboard handlers to use key rather than code
 
 export default SelectHeaderCell;

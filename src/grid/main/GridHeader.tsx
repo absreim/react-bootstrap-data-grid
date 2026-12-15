@@ -79,9 +79,13 @@ const GridHeader: FC<GridHeaderProps> = ({
       >
         {selectionInfo && selectionInfo.mode !== "row" && (
           <SelectHeaderCell
+            selectWillDisableInput={
+              selectionInfo.type === "single" &&
+              selectionInfo.selectCheckboxState.indeterminate
+            }
             handleSelectAll={selectionInfo.selectAllHandler}
             checkboxState={selectionInfo.selectCheckboxState}
-            tabIndex={focusColIndex === 1 ? 0 : -1}
+            isSelectedForFocus={focusColIndex === 1}
             className={classNames(
               "rbdg-grid-cell",
               selectionCellVariant && `${CSS_PREFIX}-${selectionCellVariant}`,

@@ -7,6 +7,7 @@ import { CheckboxState } from "../../common/selection/internalTypes";
 import { HTMLAttributes } from "react";
 
 export interface GridHeaderSelectionInfo {
+  type: "single" | "multi";
   mode: SelectMode;
   selectAllHandler: () => void;
   selectCheckboxState: CheckboxState;

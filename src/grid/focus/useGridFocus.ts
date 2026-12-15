@@ -20,8 +20,6 @@ export interface GridFocusOutput {
   gridKeydownHandler: KeyboardEventHandler<HTMLDivElement>;
 }
 
-// TODO: make selection inputs visual only and prevent this hook from
-// focusing on them, instead focusing on the enclosing cell
 const useGridFocus: (
   gridRef: RefObject<HTMLDivElement | null>,
   numRows: number, // Number that includes the header row
