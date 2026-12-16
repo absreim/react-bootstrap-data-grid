@@ -15,12 +15,16 @@ const warningFocusShadow = "rgba(255, 193, 7, 0.25) 0px 0px 0px 4px";
 const secondaryFocusShadow = "rgba(108, 117, 125, 0.25) 0px 0px 0px 4px";
 const primaryFocusShadow = "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px";
 
+// The use of the focus function here is acknowledged to be less than ideal.
+// Other workarounds to get Playwright to click the cell but not the input are
+// possible but are also awkward.
 test("body select cell styles work correctly", async ({ page }) => {
   const firstRowSelectCell = page.locator(
     'div[aria-rowindex="2"] > div[aria-colindex="1"]',
   );
   await expect(firstRowSelectCell).toHaveCSS("background-color", dangerBgColor);
   await firstRowSelectCell.click();
+  await firstRowSelectCell.focus();
   await expect(firstRowSelectCell).toHaveCSS(
     "box-shadow",
     `${dangerActiveShadow}, ${warningFocusShadow}`,
@@ -31,6 +35,7 @@ test("body select cell styles work correctly", async ({ page }) => {
   );
   await expect(secondRowSelectCell).toHaveCSS("background-color", infoBgColor);
   await secondRowSelectCell.click();
+  await secondRowSelectCell.focus();
   await expect(secondRowSelectCell).toHaveCSS(
     "box-shadow",
     `${infoActiveShadow}, ${primaryFocusShadow}`,
@@ -44,6 +49,7 @@ test("body select cell styles work correctly", async ({ page }) => {
     successBgColor,
   );
   await thirdRowSelectCell.click();
+  await thirdRowSelectCell.focus();
   await expect(thirdRowSelectCell).toHaveCSS(
     "box-shadow",
     `${successActiveShadow}, ${secondaryFocusShadow}`,

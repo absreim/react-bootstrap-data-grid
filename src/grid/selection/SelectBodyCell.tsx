@@ -55,6 +55,4 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
   );
 };
 
-// TODO: adjust variant styling to work when focus is on input
-
 export default SelectBodyCell;

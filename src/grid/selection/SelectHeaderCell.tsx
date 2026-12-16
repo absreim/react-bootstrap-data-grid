@@ -7,6 +7,7 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   className,
   isSelectedForFocus,
   selectWillDisableInput,
+  enableKeyboardToggling,
 }) => {
   const cellRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -18,15 +19,15 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   const onKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
     switch (event.code) {
       case "Space": {
-        if (event.target !== event.currentTarget) {
-          if (selectWillDisableInput) {
-            cellRef.current!.focus();
-          }
-          return;
+        if (selectWillDisableInput) {
+          cellRef.current!.focus();
         }
 
-        handleSelectAll();
-        break;
+        if (enableKeyboardToggling) {
+          handleSelectAll();
+        }
+
+        return;
       }
       default:
         return;
@@ -78,7 +79,6 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   );
 };
 
-// TODO: adjust variant styling to work when focus is on input
 // TODO: change all keyboard handlers to use key rather than code
 
 export default SelectHeaderCell;

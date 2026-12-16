@@ -15,4 +15,5 @@ export type SelectHeaderCellProps = {
   checkboxState: CheckboxState;
   isSelectedForFocus: boolean;
   selectWillDisableInput: boolean;
+  enableKeyboardToggling: boolean;
 } & Pick<HTMLAttributes<HTMLDivElement>, "className" >;

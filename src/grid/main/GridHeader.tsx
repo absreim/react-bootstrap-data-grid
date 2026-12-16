@@ -24,6 +24,7 @@ const GridHeader: FC<GridHeaderProps> = ({
     selectionInfo === null
       ? undefined
       : (event) => {
+    console.log("grid header keydown listener")
           switch (event.code) {
             case "Space": {
               selectionInfo.selectAllHandler();
@@ -96,6 +97,7 @@ const GridHeader: FC<GridHeaderProps> = ({
                 "z-2": focusColIndex === 1,
               },
             )}
+            enableKeyboardToggling={selectionInfo.mode === "column"}
           />
         )}
         {cols.map((col, index) => {

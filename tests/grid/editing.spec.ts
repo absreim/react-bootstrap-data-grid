@@ -47,6 +47,4 @@ test("in both select mode, only clicking on the select cell toggles selection", 
 
   const firstRow = page.getByRole("row", { name: "Select row 2" });
   await expect(firstRow).toHaveAttribute("aria-selected", "true");
-
-
 });
