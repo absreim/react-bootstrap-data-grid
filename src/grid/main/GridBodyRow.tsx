@@ -145,7 +145,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
     }
 
     return ((event) => {
-      if (event.code !== "Space") {
+      if (event.key !== " ") {
         return;
       }
       checkboxAwareToggleSelection(

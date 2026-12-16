@@ -75,7 +75,7 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
             return;
           }
 
-          switch (event.code) {
+          switch (event.key) {
             case "Enter": {
               setIsEditing(true);
               return;
@@ -91,7 +91,7 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
     editCallback
       ? (event) => {
           event.stopPropagation();
-          switch (event.code) {
+          switch (event.key) {
             case "Enter": {
               editCallback(
                 strToEditableValue(

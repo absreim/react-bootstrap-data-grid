@@ -176,7 +176,7 @@ const ColHeaderCellPro: FC<ColHeaderCellProProps> = ({
 
       const onKeyDown: KeyboardCleanupFnParam =
         (removeListeners) => (event) => {
-          if (event.code === "Escape") {
+          if (event.key === "Escape") {
             setWidthStyle(cellsToUpdate, width);
             removeListeners();
           }

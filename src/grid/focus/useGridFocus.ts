@@ -74,7 +74,7 @@ const useGridFocus: (
 
   const gridKeydownHandler: KeyboardEventHandler<HTMLDivElement> = useCallback(
     (event) => {
-      switch (event.code) {
+      switch (event.key) {
         case "ArrowDown": {
           if (effectiveCoords.displayRowIndex !== numRows) {
             setCoords({

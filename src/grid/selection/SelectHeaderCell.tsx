@@ -24,8 +24,8 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   }, [indeterminate]);
 
   const onKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
-    switch (event.code) {
-      case "Space": {
+    switch (event.key) {
+      case " ": {
         if (selectWillDisableInput) {
           cellRef.current!.focus();
         }
@@ -86,7 +86,5 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
     </div>
   );
 };
-
-// TODO: change all keyboard handlers to use key rather than code
 
 export default SelectHeaderCell;

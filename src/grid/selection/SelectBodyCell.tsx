@@ -17,8 +17,8 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
             return;
           }
 
-          switch (event.code) {
-            case "Space": {
+          switch (event.key) {
+            case " ": {
               handleSelect();
               break;
             }
