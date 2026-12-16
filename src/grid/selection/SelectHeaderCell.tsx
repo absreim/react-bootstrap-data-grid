@@ -16,10 +16,12 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   }, [indeterminate]);
 
   const onKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
-    console.log("pressed")
     switch (event.code) {
       case "Space": {
         if (event.target !== event.currentTarget) {
+          if (selectWillDisableInput) {
+            cellRef.current!.focus();
+          }
           return;
         }
 
@@ -39,10 +41,14 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
     handleSelectAll();
   }
 
+  // When unchecking the box via keyboard causes the box to become disabled,
+  // the onClick and onChange handlers don't fire. Therefore, it necessary to
+  // implement this logic in the keydown handler as well.
+  //
+  // Possible reason for this behavior is that the keydown handler fires first,
+  // disabling the input, which then prevents other event handlers from firing.
   const inputOnClick = () => {
-    console.log("clicked")
     if (selectWillDisableInput) {
-      console.log("focusing")
       cellRef.current!.focus();
     }
   }
@@ -74,7 +80,5 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
 
 // TODO: adjust variant styling to work when focus is on input
 // TODO: change all keyboard handlers to use key rather than code
-// TODO: find out why onClick and onChange doesn't fire for keyboard inputs
-// when select type is "single"
 
 export default SelectHeaderCell;
