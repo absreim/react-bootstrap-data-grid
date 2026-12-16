@@ -8,6 +8,7 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
   className,
   isSelectedForFocus,
   label,
+  style,
 }) => {
   const onCellKeyDown: KeyboardEventHandler<HTMLDivElement> | undefined =
     cellHandlersAreEnabled
@@ -36,6 +37,7 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
 
   return (
     <div
+      style={style}
       role="gridcell"
       className={className}
       tabIndex={-1}

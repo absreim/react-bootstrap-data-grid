@@ -1,4 +1,10 @@
-import { FC, KeyboardEventHandler, PointerEventHandler, useEffect, useRef } from "react";
+import {
+  FC,
+  KeyboardEventHandler,
+  PointerEventHandler,
+  useEffect,
+  useRef,
+} from "react";
 import { SelectHeaderCellProps } from "./internalTypes";
 
 const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
@@ -8,6 +14,7 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
   isSelectedForFocus,
   selectWillDisableInput,
   enableKeyboardToggling,
+  style,
 }) => {
   const cellRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -40,7 +47,7 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
     }
 
     handleSelectAll();
-  }
+  };
 
   // When unchecking the box via keyboard causes the box to become disabled,
   // the onClick and onChange handlers don't fire. Therefore, it necessary to
@@ -52,10 +59,11 @@ const SelectHeaderCell: FC<SelectHeaderCellProps> = ({
     if (selectWillDisableInput) {
       cellRef.current!.focus();
     }
-  }
+  };
 
   return (
     <div
+      style={style}
       ref={cellRef}
       role="columnheader"
       className={className}

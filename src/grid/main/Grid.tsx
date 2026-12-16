@@ -174,6 +174,7 @@ const Grid: FC<GridProps> = ({
           selectionInfo!,
           rows.length === 0,
         ),
+        selectColWidth: selectModel.selectColWidth === undefined ? null : selectModel.selectColWidth,
       };
     }, [rows.length, selectAllHandler, selectModel, selectionInfo]);
   const bodySelectionInfo: GridBodySelectionInfo | null = useMemo(() => {
@@ -186,6 +187,10 @@ const Grid: FC<GridProps> = ({
       mode: selectModel.mode,
       getRowIsSelected,
       getToggleHandler,
+      selectColWidth:
+        selectModel.selectColWidth === undefined
+          ? null
+          : selectModel.selectColWidth,
     };
   }, [getRowIsSelected, getToggleHandler, selectModel]);
   const gridId = useId();

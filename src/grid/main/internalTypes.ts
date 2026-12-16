@@ -11,6 +11,7 @@ export interface GridHeaderSelectionInfo {
   mode: SelectMode;
   selectAllHandler: () => void;
   selectCheckboxState: CheckboxState;
+  selectColWidth: number | null;
 }
 
 export interface GridBodySelectionInfo {
@@ -18,6 +19,7 @@ export interface GridBodySelectionInfo {
   mode: SelectMode;
   getRowIsSelected: (id: RowId) => boolean;
   getToggleHandler: (id: RowId) => () => void;
+  selectColWidth: number | null;
 }
 
 /**
@@ -74,6 +76,7 @@ export interface GridBodyRowSelectionInfo {
   toggleHandler: () => void;
   selectType: GridBodySelectionInfo["type"];
   selectMode: GridBodySelectionInfo["mode"];
+  selectColWidth: GridBodySelectionInfo["selectColWidth"];
 }
 
 export type GridBodyRowProps = {

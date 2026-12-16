@@ -5,10 +5,7 @@ import {
   generateBasicTestRows,
 } from "../../../test-tools/basic-test-data";
 import { FC, useMemo, useState } from "react";
-import Grid, {
-  BodyRowVariantFn,
-  SortModel,
-} from "../../../grid";
+import Grid, { BodyRowVariantFn, SortModel } from "../../../grid";
 import Form from "react-bootstrap/Form";
 import useSelectOptions from "../../../test-tools/useSelectOptions";
 
@@ -41,6 +38,7 @@ const bodySelectionCellFocusVariant: BodyRowVariantFn = (row, displayIndex) => {
 
 const TestHarness: FC = () => {
   const [sortable, setSortable] = useState(false);
+  const [customWidth, setCustomWidth] = useState(false);
 
   const modifiedCols = useMemo(() => {
     if (!sortable) {
@@ -60,7 +58,18 @@ const TestHarness: FC = () => {
     return { type: "uncontrolled", initialSortColDef: null };
   }, [sortable]);
 
-  const { selectModel, allowMultiSwitch, selectionModeGroup} = useSelectOptions();
+  const { selectModel, allowMultiSwitch, selectionModeGroup } =
+    useSelectOptions();
+  const customizedSelectModel = useMemo(() => {
+    if (customWidth) {
+      return {
+        ...selectModel,
+        selectColWidth: 100,
+      };
+    }
+
+    return selectModel;
+  }, [customWidth, selectModel]);
 
   return (
     <>
@@ -73,12 +82,19 @@ const TestHarness: FC = () => {
           checked={sortable}
           onChange={({ target }) => setSortable(target.checked)}
         />
+        <Form.Check
+          type="switch"
+          id="customWidthToggle"
+          label="Custom Select Col Width"
+          checked={customWidth}
+          onChange={({ target }) => setCustomWidth(target.checked)}
+        />
         {selectionModeGroup}
       </Form>
       <Grid
         rows={testRows}
         cols={modifiedCols}
-        selectModel={selectModel}
+        selectModel={customizedSelectModel}
         pagination={{
           type: "uncontrolled",
           pageSizeOptions: [5, 10],

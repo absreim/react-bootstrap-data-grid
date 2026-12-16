@@ -31,6 +31,7 @@ const GridBody: FC<GridBodyProps> = ({
       toggleHandler: selectionInfo.getToggleHandler(rowId),
       selectType: selectionInfo.type,
       selectMode: selectionInfo.mode,
+      selectColWidth: selectionInfo.selectColWidth,
     };
   }
 

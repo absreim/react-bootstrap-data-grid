@@ -71,3 +71,15 @@ test("header select cell styles work correctly", async ({ page }) => {
     `${transparentInsetShadow}, ${warningFocusShadow}`,
   );
 });
+
+test("custom select col width works properly", async ({ page }) => {
+  const customWidthCheckbox = page.getByRole("checkbox", {
+    name: "Custom Select Col Width",
+  });
+  await customWidthCheckbox.check();
+
+  const firstColCells = await page.locator('div[aria-colindex="1"]').all();
+  for (const cell of firstColCells) {
+    await expect(cell).toHaveCSS("width", "100px");
+  }
+});

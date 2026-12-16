@@ -80,6 +80,11 @@ const GridHeader: FC<GridHeaderProps> = ({
       >
         {selectionInfo && selectionInfo.mode !== "row" && (
           <SelectHeaderCell
+            style={
+              selectionInfo.selectColWidth === null
+                ? undefined
+                : getWidthStyles(selectionInfo.selectColWidth)
+            }
             selectWillDisableInput={
               selectionInfo.type === "single" &&
               selectionInfo.selectCheckboxState.indeterminate

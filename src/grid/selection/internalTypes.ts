@@ -8,7 +8,7 @@ export type SelectBodyCellProps = {
   selectType: "single" | "multi";
   label: string;
   isSelectedForFocus: boolean;
-} & Pick<HTMLAttributes<HTMLDivElement>, "className">;
+} & Pick<HTMLAttributes<HTMLDivElement>, "className" | "style">;
 
 export type SelectHeaderCellProps = {
   handleSelectAll: () => void;
@@ -16,4 +16,4 @@ export type SelectHeaderCellProps = {
   isSelectedForFocus: boolean;
   selectWillDisableInput: boolean;
   enableKeyboardToggling: boolean;
-} & Pick<HTMLAttributes<HTMLDivElement>, "className" >;
+} & Pick<HTMLAttributes<HTMLDivElement>, "className" | "style" >;

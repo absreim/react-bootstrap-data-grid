@@ -80,6 +80,11 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
           },
         )}
         label={selectColInputLabel}
+        style={
+          selectionInfo.selectColWidth === null
+            ? undefined
+            : getWidthStyles(selectionInfo.selectColWidth)
+        }
       />
     );
   }
