@@ -3831,6 +3831,34 @@
             },
             {
               "kind": "PropertySignature",
+              "canonicalReference": "@absreim/react-bootstrap-data-grid!MainComponentSharedProps#editModel:member",
+              "docComment": "/**\n * The edit model of the table. Passing a truthy value enables the\n * editing feature of the component.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "editModel?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "EditModel",
+                  "canonicalReference": "@absreim/react-bootstrap-data-grid!EditModel:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "editModel",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
               "canonicalReference": "@absreim/react-bootstrap-data-grid!MainComponentSharedProps#filterModel:member",
               "docComment": "/**\n * The filter model of the table. Passing a truthy value enables the\n * filtering feature of the component.\n *\n * @defaultValue `undefined` - Filtering will not be enabled.\n */\n",
               "excerptTokens": [
@@ -6509,34 +6537,6 @@
               "isOptional": true,
               "releaseTag": "Public",
               "name": "displayMode",
-              "propertyTypeTokenRange": {
-                "startIndex": 1,
-                "endIndex": 2
-              }
-            },
-            {
-              "kind": "PropertySignature",
-              "canonicalReference": "@absreim/react-bootstrap-data-grid!TableSpecificProps#editModel:member",
-              "docComment": "/**\n * The edit model of the table. Passing a truthy value enables the\n * editing feature of the component.\n */\n",
-              "excerptTokens": [
-                {
-                  "kind": "Content",
-                  "text": "editModel?: "
-                },
-                {
-                  "kind": "Reference",
-                  "text": "EditModel",
-                  "canonicalReference": "@absreim/react-bootstrap-data-grid!EditModel:interface"
-                },
-                {
-                  "kind": "Content",
-                  "text": ";"
-                }
-              ],
-              "isReadonly": false,
-              "isOptional": true,
-              "releaseTag": "Public",
-              "name": "editModel",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
                 "endIndex": 2

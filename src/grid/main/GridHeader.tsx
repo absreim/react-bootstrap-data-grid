@@ -24,7 +24,7 @@ const GridHeader: FC<GridHeaderProps> = ({
     selectionInfo === null
       ? undefined
       : (event) => {
-    console.log("grid header keydown listener")
+          console.log("grid header keydown listener");
           switch (event.key) {
             case " ": {
               selectionInfo.selectAllHandler();

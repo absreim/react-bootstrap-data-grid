@@ -55,7 +55,7 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
   const stopEditing: () => void = () => {
     setIsEditing(false);
     cellRef.current!.focus();
-  }
+  };
 
   const onDoubleClick: MouseEventHandler<HTMLDivElement> | undefined =
     editCallback
@@ -155,7 +155,7 @@ const GridBodyCell = <V extends EditableValue>(props: GridBodyCellProps<V>) => {
 
   const cellRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if ((!cellRef.current!.contains(document.activeElement))) {
+    if (!cellRef.current!.contains(document.activeElement)) {
       return;
     }
 

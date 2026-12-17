@@ -25,15 +25,19 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
             default:
               return;
           }
-        } : undefined;
+        }
+      : undefined;
 
-  const onCellClick: MouseEventHandler<HTMLDivElement> | undefined = cellHandlersAreEnabled ? (event) => {
-    if (event.target !== event.currentTarget) {
-      return;
-    }
+  const onCellClick: MouseEventHandler<HTMLDivElement> | undefined =
+    cellHandlersAreEnabled
+      ? (event) => {
+          if (event.target !== event.currentTarget) {
+            return;
+          }
 
-    handleSelect();
-  } : undefined;
+          handleSelect();
+        }
+      : undefined;
 
   return (
     <div

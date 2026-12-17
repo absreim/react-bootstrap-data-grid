@@ -5,10 +5,14 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("editing a cell via double click works", async ({ page }) => {
-  const firstRowStrCell = page.getByRole("gridcell", { name: "1st row string"});
+  const firstRowStrCell = page.getByRole("gridcell", {
+    name: "1st row string",
+  });
   await firstRowStrCell.dblclick();
 
-  const firstRowStrCellInput = page.getByRole("textbox", { name: "Row 2, Column 2" });
+  const firstRowStrCellInput = page.getByRole("textbox", {
+    name: "Row 2, Column 2",
+  });
   await expect(firstRowStrCellInput).toBeFocused();
   await firstRowStrCellInput.fill("1st row edited string");
 
@@ -59,14 +63,22 @@ test("editing a cell via keyboard works", async ({ page }) => {
   await expect(editedLastRowDatetimeCell).toBeFocused();
 });
 
-test("in both select mode, only clicking on the select cell or using the keyboard toggles selection", async ({ page }) => {
-  const allowMultiSwitch = page.getByRole("checkbox", { name: "Allow Multi Select" });
+test("in both select mode, only clicking on the select cell or using the keyboard toggles selection", async ({
+  page,
+}) => {
+  const allowMultiSwitch = page.getByRole("checkbox", {
+    name: "Allow Multi Select",
+  });
   await allowMultiSwitch.check();
 
-  const firstRowStrCell = page.getByRole("gridcell", { name: "1st row string" });
+  const firstRowStrCell = page.getByRole("gridcell", {
+    name: "1st row string",
+  });
   await firstRowStrCell.click();
 
-  const firstRowSelectCell = page.getByRole("gridcell", { name: "Select row 2" });
+  const firstRowSelectCell = page.getByRole("gridcell", {
+    name: "Select row 2",
+  });
   await firstRowSelectCell.click();
 
   const firstRow = page.getByRole("row", { name: "Select row 2" });
@@ -80,7 +92,9 @@ test("in both select mode, only clicking on the select cell or using the keyboar
   await expect(firstRow).toHaveAttribute("aria-selected", "true");
 });
 
-test("in row select mode, using the keyboard still works to toggle selection", async ({ page }) => {
+test("in row select mode, using the keyboard still works to toggle selection", async ({
+  page,
+}) => {
   const selectModeGroup = page.getByRole("group", { name: "Selection Mode" });
   const rowOption = selectModeGroup.getByRole("radio", { name: "Row" });
   await rowOption.check();

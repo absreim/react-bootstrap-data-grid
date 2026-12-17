@@ -18,7 +18,6 @@ export type DisplayMode = "table" | "block";
  * @public
  */
 export interface TableSpecificProps {
-
   /**
    * The style model of the table. Passing a truthy value enables the
    * developer to customize the CSS classes applied to various elements of the

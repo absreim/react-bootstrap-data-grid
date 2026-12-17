@@ -1,5 +1,11 @@
 import { EditableValue, GridBodyRowProps } from "./internalTypes";
-import { FC, KeyboardEventHandler, MouseEventHandler, useCallback, useMemo } from "react";
+import {
+  FC,
+  KeyboardEventHandler,
+  MouseEventHandler,
+  useCallback,
+  useMemo,
+} from "react";
 import classNames from "classnames";
 import { CSS_PREFIX, DEFAULT_COL_WIDTH } from "../../common/constants";
 import getWidthStyles from "./getWidthStyles";
@@ -101,16 +107,19 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
   const checkboxAwareToggleSelection: (
     target: HTMLElement,
     toggleFunction: () => void,
-  ) => void = useCallback((target, toggleFunction) => {
-    if (
-      target.tagName === "INPUT" &&
-      target.getAttribute("aria-label") === selectColInputLabel
-    ) {
-      return;
-    }
+  ) => void = useCallback(
+    (target, toggleFunction) => {
+      if (
+        target.tagName === "INPUT" &&
+        target.getAttribute("aria-label") === selectColInputLabel
+      ) {
+        return;
+      }
 
-    toggleFunction();
-  }, [selectColInputLabel]);
+      toggleFunction();
+    },
+    [selectColInputLabel],
+  );
 
   const onClick = useMemo(() => {
     if (!selectionInfo) {
@@ -153,8 +162,7 @@ const GridBodyRow: FC<GridBodyRowProps> = (props) => {
         selectionInfo.toggleHandler,
       );
     }) as KeyboardEventHandler<HTMLDivElement>;
-
-  }, [checkboxAwareToggleSelection, selectionInfo])
+  }, [checkboxAwareToggleSelection, selectionInfo]);
 
   return (
     <div

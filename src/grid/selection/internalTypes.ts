@@ -16,4 +16,4 @@ export type SelectHeaderCellProps = {
   isSelectedForFocus: boolean;
   selectWillDisableInput: boolean;
   enableKeyboardToggling: boolean;
-} & Pick<HTMLAttributes<HTMLDivElement>, "className" | "style" >;
+} & Pick<HTMLAttributes<HTMLDivElement>, "className" | "style">;

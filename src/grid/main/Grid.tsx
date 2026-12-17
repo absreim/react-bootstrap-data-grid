@@ -160,23 +160,25 @@ const Grid: FC<GridProps> = ({
     (id: RowId) => selectedSet.has(id),
     [selectedSet],
   );
-  const headerSelectionInfo: GridHeaderSelectionInfo | null =
-    useMemo(() => {
-      if (!selectModel) {
-        return null;
-      }
+  const headerSelectionInfo: GridHeaderSelectionInfo | null = useMemo(() => {
+    if (!selectModel) {
+      return null;
+    }
 
-      return {
-        type: selectModel.type,
-        mode: selectModel.mode,
-        selectAllHandler,
-        selectCheckboxState: getSelectionCheckboxState(
-          selectionInfo!,
-          rows.length === 0,
-        ),
-        selectColWidth: selectModel.selectColWidth === undefined ? null : selectModel.selectColWidth,
-      };
-    }, [rows.length, selectAllHandler, selectModel, selectionInfo]);
+    return {
+      type: selectModel.type,
+      mode: selectModel.mode,
+      selectAllHandler,
+      selectCheckboxState: getSelectionCheckboxState(
+        selectionInfo!,
+        rows.length === 0,
+      ),
+      selectColWidth:
+        selectModel.selectColWidth === undefined
+          ? null
+          : selectModel.selectColWidth,
+    };
+  }, [rows.length, selectAllHandler, selectModel, selectionInfo]);
   const bodySelectionInfo: GridBodySelectionInfo | null = useMemo(() => {
     if (!selectModel) {
       return null;

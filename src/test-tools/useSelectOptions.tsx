@@ -51,7 +51,7 @@ const useSelectOptions = () => {
     selectModel,
     allowMultiSwitch,
     selectionModeGroup,
-  }
+  };
 };
 
 export default useSelectOptions;

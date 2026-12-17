@@ -170,7 +170,8 @@ const useGridFocus: (
 
       const cell = gridRef.current!.querySelector(cellSelector)!;
 
-      const input: HTMLInputElement | null = cell.querySelector(":scope > input");
+      const input: HTMLInputElement | null =
+        cell.querySelector(":scope > input");
       if (input && !input.disabled) {
         return input!;
       }

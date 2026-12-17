@@ -17,7 +17,6 @@ export type UpdateCallbackGenerator = (id: RowId) => (rowData: RowData) => void;
  * @public
  */
 export interface EditModel {
-
   /**
    * Function that generates a callback function that responds to a row update.
    * Use this property to specify how row updates affect the state outside
