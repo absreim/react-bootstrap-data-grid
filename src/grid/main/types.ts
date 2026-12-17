@@ -1,6 +1,7 @@
 import {
   CellData,
   ColDef,
+  EditModel,
   FormattedRow,
   MainComponentSharedProps,
 } from "../../common";
@@ -71,6 +72,16 @@ export type BodyRowVariantFn = (
  * @public
  */
 export type GridProps = MainComponentSharedProps & GridSpecificProps;
+
+/**
+ * Enables editing for the {@link Grid} component.
+ *
+ * Omits properties in {@link EditModel} that are only relevant to the
+ * {@link Table}.
+ *
+ * @public
+ */
+export type GridEditModel = Pick<EditModel, "getUpdateCallback">;
 
 /**
  * Props specific to the {@link Grid} and not the {@link Table}.
@@ -220,7 +231,7 @@ export interface GridSpecificProps {
   bodySelectionCellFocusVariant?: BodyRowVariantFn;
 
   /**
-   * Enables and configures pagination for the grid
+   * Enables and configures pagination for the grid.
    *
    * @defaultValue `undefined` - pagination will be disabled.
    */
@@ -232,6 +243,13 @@ export interface GridSpecificProps {
    * @defaultValue `undefined` - default values for preset styles will be used.
    */
   styleOptions?: StyleOptions;
+
+  /**
+   * Enables and configures editing.
+   *
+   * @defaultValue `undefined` - editing will be disabled.
+   */
+  editModel?: GridEditModel;
 }
 
 /**
@@ -281,7 +299,8 @@ export interface StyleOptions {
    * toolbar, and pagination UI components. The number supplied to this
    * property will be used for the
    * {@link https://getbootstrap.com/docs/5.3/utilities/spacing/#gap | Bootstrap gap utility}.
-   * Valid values depend on Bootstrap `$spacers` Sass map. Be default, the valid
+   *
+   * Valid values depend on Bootstrap `$spacers` Sass map. By default, the valid
    * values range from 0 to 5.
    *
    * @defaultValue `2`- the gap-2 Bootstrap utility class will be applied.

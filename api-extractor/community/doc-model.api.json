@@ -1,7 +1,7 @@
 {
   "metadata": {
     "toolPackage": "@microsoft/api-extractor",
-    "toolVersion": "7.60.2",
+    "toolVersion": "7.61.1",
     "schemaVersion": 1011,
     "oldestForwardsCompatibleVersion": 1001,
     "tsdocConfig": {
@@ -2902,6 +2902,46 @@
         },
         {
           "kind": "TypeAlias",
+          "canonicalReference": "@absreim/react-bootstrap-data-grid!GridEditModel:type",
+          "docComment": "/**\n * Enables editing for the {@link Grid} component.\n *\n * Omits properties in {@link EditModel} that are only relevant to the\n * {@link Table}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type GridEditModel = "
+            },
+            {
+              "kind": "Reference",
+              "text": "Pick",
+              "canonicalReference": "!Pick:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "EditModel",
+              "canonicalReference": "@absreim/react-bootstrap-data-grid!EditModel:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ", \"getUpdateCallback\">"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "../../dist/community/grid/main/types.d.ts",
+          "releaseTag": "Public",
+          "name": "GridEditModel",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 5
+          }
+        },
+        {
+          "kind": "TypeAlias",
           "canonicalReference": "@absreim/react-bootstrap-data-grid!GridHeightSetting:type",
           "docComment": "/**\n * The type of the prop to set grid height behavior\n *\n * - number: fixed height of grid in pixels\n * - `auto`: takes on the intrinsic height of the contents\n * - `parent`: takes on 100% of the parent height\n *\n * @public\n */\n",
           "excerptTokens": [
@@ -3283,6 +3323,34 @@
             },
             {
               "kind": "PropertySignature",
+              "canonicalReference": "@absreim/react-bootstrap-data-grid!GridSpecificProps#editModel:member",
+              "docComment": "/**\n * Enables and configures editing.\n *\n * @defaultValue `undefined` - editing will be disabled.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "editModel?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "GridEditModel",
+                  "canonicalReference": "@absreim/react-bootstrap-data-grid!GridEditModel:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "editModel",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
               "canonicalReference": "@absreim/react-bootstrap-data-grid!GridSpecificProps#headerCellFocusVariant:member",
               "docComment": "/**\n * Function to set the color variant of header cell focus rings\n *\n * @defaultValue `undefined` - no variant will be specified.\n */\n",
               "excerptTokens": [
@@ -3476,7 +3544,7 @@
             {
               "kind": "PropertySignature",
               "canonicalReference": "@absreim/react-bootstrap-data-grid!GridSpecificProps#pagination:member",
-              "docComment": "/**\n * Enables and configures pagination for the grid\n *\n * @defaultValue `undefined` - pagination will be disabled.\n */\n",
+              "docComment": "/**\n * Enables and configures pagination for the grid.\n *\n * @defaultValue `undefined` - pagination will be disabled.\n */\n",
               "excerptTokens": [
                 {
                   "kind": "Content",
@@ -3827,34 +3895,6 @@
               "propertyTypeTokenRange": {
                 "startIndex": 1,
                 "endIndex": 3
-              }
-            },
-            {
-              "kind": "PropertySignature",
-              "canonicalReference": "@absreim/react-bootstrap-data-grid!MainComponentSharedProps#editModel:member",
-              "docComment": "/**\n * The edit model of the table. Passing a truthy value enables the\n * editing feature of the component.\n */\n",
-              "excerptTokens": [
-                {
-                  "kind": "Content",
-                  "text": "editModel?: "
-                },
-                {
-                  "kind": "Reference",
-                  "text": "EditModel",
-                  "canonicalReference": "@absreim/react-bootstrap-data-grid!EditModel:interface"
-                },
-                {
-                  "kind": "Content",
-                  "text": ";"
-                }
-              ],
-              "isReadonly": false,
-              "isOptional": true,
-              "releaseTag": "Public",
-              "name": "editModel",
-              "propertyTypeTokenRange": {
-                "startIndex": 1,
-                "endIndex": 2
               }
             },
             {
@@ -6372,7 +6412,7 @@
             {
               "kind": "PropertySignature",
               "canonicalReference": "@absreim/react-bootstrap-data-grid!StyleOptions#mainComponentSpacing:member",
-              "docComment": "/**\n * Sets the amount of vertical spacing between the main grid component, the\n * toolbar, and pagination UI components. The number supplied to this\n * property will be used for the\n * {@link https://getbootstrap.com/docs/5.3/utilities/spacing/#gap | Bootstrap gap utility}.\n * Valid values depend on Bootstrap `$spacers` Sass map. Be default, the valid\n * values range from 0 to 5.\n *\n * @defaultValue `2`- the gap-2 Bootstrap utility class will be applied.\n */\n",
+              "docComment": "/**\n * Sets the amount of vertical spacing between the main grid component, the\n * toolbar, and pagination UI components. The number supplied to this\n * property will be used for the\n * {@link https://getbootstrap.com/docs/5.3/utilities/spacing/#gap | Bootstrap gap utility}.\n *\n * Valid values depend on Bootstrap `$spacers` Sass map. By default, the valid\n * values range from 0 to 5.\n *\n * @defaultValue `2`- the gap-2 Bootstrap utility class will be applied.\n */\n",
               "excerptTokens": [
                 {
                   "kind": "Content",
@@ -6537,6 +6577,34 @@
               "isOptional": true,
               "releaseTag": "Public",
               "name": "displayMode",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@absreim/react-bootstrap-data-grid!TableSpecificProps#editModel:member",
+              "docComment": "/**\n * The edit model of the table. Passing a truthy value enables the\n * editing feature of the component.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "editModel?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "EditModel",
+                  "canonicalReference": "@absreim/react-bootstrap-data-grid!EditModel:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "editModel",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
                 "endIndex": 2

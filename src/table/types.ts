@@ -1,4 +1,5 @@
 import {
+  EditModel,
   MainComponentSharedProps,
   PaginationModel,
   StyleModel,
@@ -42,6 +43,12 @@ export interface TableSpecificProps {
    * the pagination feature of the component.
    */
   pagination?: PaginationModel;
+
+  /**
+   * The edit model of the table. Passing a truthy value enables the
+   * editing feature of the component.
+   */
+  editModel?: EditModel;
 }
 
 /**
