@@ -267,7 +267,9 @@ export type GridHeightSetting = number | "auto" | "parent";
  * The type of the prop to set grid width behavior
  *
  * - number: fixed width of grid in pixels
+ *
  * - `auto`: takes on the intrinsic width of the contents
+ *
  * - `parent`: takes on 100% of the parent width
  *
  * @public

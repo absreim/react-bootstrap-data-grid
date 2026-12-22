@@ -3739,7 +3739,7 @@
         {
           "kind": "TypeAlias",
           "canonicalReference": "@absreim/react-bootstrap-data-grid!GridWidthSetting:type",
-          "docComment": "/**\n * The type of the prop to set grid width behavior\n *\n * - number: fixed width of grid in pixels\n * - `auto`: takes on the intrinsic width of the contents\n * - `parent`: takes on 100% of the parent width\n *\n * @public\n */\n",
+          "docComment": "/**\n * The type of the prop to set grid width behavior\n *\n * - number: fixed width of grid in pixels\n *\n * - `auto`: takes on the intrinsic width of the contents\n *\n * - `parent`: takes on 100% of the parent width\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",
