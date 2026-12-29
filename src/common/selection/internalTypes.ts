@@ -49,3 +49,14 @@ export interface CheckboxState {
   disabled: boolean;
   description: string;
 }
+
+/**
+ * Number of rows selected in total and the number of those rows that are
+ * currently filtered out.
+ *
+ * @internal
+ */
+export interface SelectionCounts {
+  selected: number;
+  filteredOut: number;
+}

@@ -1,6 +1,7 @@
 import { ChangeEventHandler, FC, useId } from "react";
 import classNames from "classnames";
 import { Size } from "../";
+import getTextSizeClass from "./getTextSizeClass";
 
 export interface PageSizeSelectorProps {
   componentSize: Size;
@@ -26,17 +27,6 @@ const PageSizeSelector: FC<PageSizeSelectorProps> = ({
     handleSetPageSize(pageSizeIndex);
   };
 
-  function getTextSizeClass() {
-    switch (componentSize) {
-      case "small":
-        return "rbdg-input-label-sm";
-      case "large":
-        return "rbdg-input-label-lg";
-      default:
-        return undefined;
-    }
-  }
-
   return (
     <div
       data-testid="rbdg-page-size-selector"
@@ -45,7 +35,10 @@ const PageSizeSelector: FC<PageSizeSelectorProps> = ({
       {showTextLabel && (
         <label
           htmlFor={id}
-          className={classNames("flex-shrink-0", getTextSizeClass())}
+          className={classNames(
+            "flex-shrink-0",
+            getTextSizeClass(componentSize),
+          )}
         >
           {labelText}
         </label>

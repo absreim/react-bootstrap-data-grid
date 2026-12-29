@@ -41,8 +41,8 @@ const useSelectionFns: (
     }
 
     if (!selectionExists && selectModel.type === "multi") {
-      const allRowIndices = rows.map((_, index) => index);
-      selectModel.setSelected(allRowIndices);
+      const allRowIds = rows.map(({ id }) => id);
+      selectModel.setSelected(allRowIds);
     }
 
     // In case of !selectionExists && selectModel.type === "single", do nothing.
@@ -129,11 +129,11 @@ const useSelectionFns: (
       selectionExists: boolean,
       rows: RowDef[],
     ) => MultiExistingSelection = (selectionExists, rows) => {
-      const rowIndices = rows.map((_, index) => index);
+      const rowIds = rows.map(({ id }) => id);
 
       // Note that isFullSelection is true if there are no rows at all. In that
       // case, the return value of this function should be "none", not "full".
-      const isFullSelection = isSubset(rowIndices, selectModel.selected!);
+      const isFullSelection = isSubset(rowIds, selectModel.selected!);
 
       if (!selectionExists) {
         return "none";

@@ -1,20 +1,17 @@
 import { FC } from "react";
 import PageSizeSelector from "./PageSizeSelector";
 import PageSelector from "./PageSelector";
-import classNames from "classnames";
 import { NormalizedPaginationModel } from "./internalTypes";
 
 export interface PaginationProps {
   normalizedModel: NormalizedPaginationModel;
   prePagingNumRows: number;
-  containerDivClasses?: string[];
   sizeSelectAfterPageSelect?: boolean;
 }
 
 const Pagination: FC<PaginationProps> = ({
   normalizedModel,
   prePagingNumRows,
-  containerDivClasses,
   sizeSelectAfterPageSelect,
 }) => {
   const {
@@ -68,30 +65,16 @@ const Pagination: FC<PaginationProps> = ({
     />
   );
 
-  return (
-    <div
-      data-testid="rdbg-pagination-ui-container"
-      className={classNames(
-        containerDivClasses || [
-          "d-flex",
-          "justify-content-end",
-          "gap-2",
-          "px-2",
-        ],
-      )}
-    >
-      {sizeSelectAfterPageSelect ? (
-        <>
-          {pageSelect}
-          {pageSizeSelect}
-        </>
-      ) : (
-        <>
-          {pageSizeSelect}
-          {pageSelect}
-        </>
-      )}
-    </div>
+  return sizeSelectAfterPageSelect ? (
+    <>
+      {pageSelect}
+      {pageSizeSelect}
+    </>
+  ) : (
+    <>
+      {pageSizeSelect}
+      {pageSelect}
+    </>
   );
 };
 

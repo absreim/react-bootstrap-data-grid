@@ -41,6 +41,17 @@ export interface BaseSelectModel {
    * @defaultValue `undefined` - no CSS properties will be set
    */
   selectColWidth?: number;
+
+  /**
+   * Configures whether to hide the counter that shows the number of selected
+   * rows and how many of them are filtered out. The counter is displayed next
+   * to the pagination UI, so it is only applicable if the pagination feature is
+   * enabled.
+   *
+   * @defaultValue `undefined` - the counter is displayed if pagination is
+   * enabled.
+   */
+  hideSelectionCounter?: boolean;
 }
 
 /**

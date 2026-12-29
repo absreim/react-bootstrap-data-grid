@@ -40,12 +40,6 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
 
-    /*
-      Broken on macOS 27 as of this writing. Use command line parameters
-      --project=chromium --project=webkit
-      to work around. Can also be worked around by granting full disk access to
-      the app (such as the IDE) that is running the tests.
-    */
     {
       name: "firefox",
       use: { ...devices["Desktop Firefox"] },

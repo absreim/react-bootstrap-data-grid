@@ -48,8 +48,8 @@ export interface PaginationStyleOptions {
   mainComponentSpacing?: number;
 
   /**
-   * Sets the amount of horizontal spacing between page size selector and page
-   * number selector. The number supplied to this
+   * Sets the amount of spacing between the pagination UI components, both
+   * horizontally and, if they wrap, vertically. The number supplied to this
    * property will be used for the
    * {@link https://getbootstrap.com/docs/5.3/utilities/spacing/#gap | Bootstrap gap utility}.
    * Valid values depend on Bootstrap `$spacers` Sass map. Be default, the valid

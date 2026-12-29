@@ -1,6 +1,6 @@
 {
   "name": "@absreim/react-bootstrap-data-grid",
-  "version": "4.8.1",
+  "version": "4.9.0",
   "private": true,
   "description": "Monorepo containing a documentation site as well as the component's code for a data grid UI component for use with web apps using React and Bootstrap.",
   "homepage": "https://react-bootstrap-data-grid.vercel.app/",
@@ -13,8 +13,6 @@
     "build:package:pro": "node build.js pro",
     "pack": "npm pack ./dist/community --pack-destination ./package/community",
     "pack:pro": "npm pack ./dist/pro --pack-destination ./package/pro",
-    "extract:api": "npx api-extractor run -c ./src/community/api-extractor.json --local",
-    "extract:api:pro": "npx api-extractor run -c ./src/pro/api-extractor.json --local",
     "start": "next start",
     "lint": "eslint .",
     "prettify": "npx prettier --write ./",
@@ -31,7 +29,6 @@
     "react-dom": "^19.2.1"
   },
   "devDependencies": {
-    "@microsoft/api-extractor": "^7.61.2",
     "@playwright/test": "^1.65.1",
     "@types/node": "^24",
     "@types/papaparse": "^5.5.2",

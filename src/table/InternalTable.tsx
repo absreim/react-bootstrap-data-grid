@@ -2,7 +2,8 @@
 
 import { FC, ReactNode } from "react";
 import SelectAllHeaderCell from "./selection/SelectAllHeaderCell";
-import Pagination from "../common/pagination/Pagination";
+import BottomNavbar from "../common/bottomNavbar/BottomNavbar";
+import getSelectionCounts from "../common/selection/getSelectionCounts";
 import classNames from "classnames";
 import useInterfaces from "../common/toolbar/useInterfaces";
 import ToolbarContainer from "../common/toolbar/ToolbarContainer";
@@ -49,7 +50,6 @@ const InternalTable: FC<InternalTableProps> = ({
     normalizedTableFilterModel,
     filteredRows,
     filterState,
-    sortedRowsOutput: { sortedRows },
     currentPageRowsOutput: { paginatedRows, normalizedModel },
     showSelectCol,
   } = pipelineOutput;
@@ -79,7 +79,8 @@ const InternalTable: FC<InternalTableProps> = ({
       : undefined,
   });
 
-  const { rowsAreSelectable, selectionInfo, selectAllHandler } = selectFns;
+  const { selectedSet, rowsAreSelectable, selectionInfo, selectAllHandler } =
+    selectFns;
 
   const mainTable = (
     <table
@@ -169,9 +170,14 @@ const InternalTable: FC<InternalTableProps> = ({
           {mainTable}
         </div>
         {normalizedModel && (
-          <Pagination
-            normalizedModel={normalizedModel}
-            prePagingNumRows={sortedRows.length}
+          <BottomNavbar
+            paginationModel={normalizedModel}
+            prePagingNumRows={filteredRows.length}
+            selectionCounts={
+              selectModel && !selectModel.hideSelectionCounter
+                ? getSelectionCounts(selectedSet, rows, filteredRows)
+                : undefined
+            }
             containerDivClasses={
               styleModel?.additionalComponentsStyleModel?.paginationUiDiv
             }

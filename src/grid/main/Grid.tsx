@@ -19,7 +19,8 @@ import GridBody from "./GridBody";
 import classNames from "classnames";
 import { CSS_PREFIX } from "../../common/constants";
 import useGridFocus from "../focus/useGridFocus";
-import Pagination from "../../common/pagination/Pagination";
+import BottomNavbar from "../../common/bottomNavbar/BottomNavbar";
+import getSelectionCounts from "../../common/selection/getSelectionCounts";
 import { GridPaginationModel } from "../pagination/types";
 import useExportFn from "../../common/export/useExportFn";
 import useInterfaces from "../../common/toolbar/useInterfaces";
@@ -260,17 +261,23 @@ const Grid: FC<GridProps> = ({
     </div>
   );
 
-  const getPagination: (paginationModel: GridPaginationModel) => ReactNode = (
+  const getBottomNavbar: (paginationModel: GridPaginationModel) => ReactNode = (
     pagination,
   ) => (
-    <Pagination
+    <BottomNavbar
       containerDivClasses={[
         "d-flex",
+        "flex-wrap",
         `rbdg-justify-content-${pagination.styleOptions?.horizontalAlignment || "right"}`,
         `gap-${pagination.styleOptions?.paginationComponentSpacing === undefined ? 2 : pagination.styleOptions?.paginationComponentSpacing}`,
       ]}
-      normalizedModel={normalizedModel!}
-      prePagingNumRows={rows.length}
+      paginationModel={normalizedModel!}
+      prePagingNumRows={filteredRows.length}
+      selectionCounts={
+        selectModel && !selectModel.hideSelectionCounter
+          ? getSelectionCounts(selectedSet, rows, filteredRows)
+          : undefined
+      }
       sizeSelectAfterPageSelect={
         pagination.styleOptions?.sizeSelectAfterPageSelect
       }
@@ -314,13 +321,13 @@ const Grid: FC<GridProps> = ({
         <>
           {pagination.styleOptions?.aboveMainComponent ? (
             <>
-              {getPagination(pagination)}
+              {getBottomNavbar(pagination)}
               {mainGridComponent}
             </>
           ) : (
             <>
               {mainGridComponent}
-              {getPagination(pagination)}
+              {getBottomNavbar(pagination)}
             </>
           )}
         </>
