@@ -1,27 +1,8 @@
-import { expect, Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { pageSizeSelectorLabel } from "../constants";
+import { filterByStrCol } from "./filterByStrCol";
 
 const counterTestId = "rbdg-selection-counter";
-
-const filterByStrCol: (
-  page: Page,
-  value: string,
-  operator?: "Ends With" | "Contains",
-) => Promise<void> = async (page, value, operator = "Ends With") => {
-  await page.getByRole("button", { name: "Filtering" }).click();
-  await page
-    .getByRole("checkbox", { name: "String Column Column Filter Toggle" })
-    .check();
-  await page
-    .getByRole("combobox", {
-      name: "String Column Column Filter Operator Selection",
-    })
-    .selectOption({ label: operator });
-  await page
-    .getByRole("textbox", { name: "String Column Column Filter Value" })
-    .fill(value);
-  await page.getByRole("button", { name: "Submit" }).click();
-};
 
 [
   { name: "table", url: "selection/counter", cellRole: "cell" as const },

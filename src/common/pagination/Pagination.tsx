@@ -33,7 +33,7 @@ const Pagination: FC<PaginationProps> = ({
     newPageSizeIndex,
   ) => {
     const newPageSize = pageSizeOptions[newPageSizeIndex];
-    const maxPages = Math.ceil(prePagingNumRows / newPageSize);
+    const maxPages = Math.max(Math.ceil(prePagingNumRows / newPageSize), 1);
     setPageSizeIndex(newPageSizeIndex);
 
     // The new page size can cause the current page number to be out of bounds.

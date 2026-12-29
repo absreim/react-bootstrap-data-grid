@@ -66,7 +66,7 @@ const PageSelector: FC<PageSelectorProps> = ({
   }, [lowerBound, upperBound]);
 
   const leftArrowButtonsDisabled = pageNum === 1;
-  const rightArrowButtonsDisabled = pageNum === numPages;
+  const rightArrowButtonsDisabled = pageNum >= numPages; // 0 pages if no rows
 
   function getFirstArrowButton() {
     return (

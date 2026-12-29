@@ -27,7 +27,7 @@ const useCurrentPageRows: (
   const [internalPageNum, setInternalPageNum] = useState<number>(
     isControlled ? 1 : paginationModel.startingCurrentPage || 1,
   );
-  const currentPage = isControlled
+  const requestedPage = isControlled
     ? paginationModel?.currentPage || 1
     : internalPageNum;
   const setCurrentPage = isControlled
@@ -49,6 +49,13 @@ const useCurrentPageRows: (
 
     const pageSizeOptions =
       paginationModel?.pageSizeOptions || DEFAULT_PAGE_SIZES;
+    const pageSize = pageSizeOptions[pageSizeIndex];
+
+    // The requested page can stop existing if the number of rows decreases, such
+    // as when a filter is applied. In that case, use the last existing page.
+    const numPages = Math.ceil(sortedRows.length / pageSize);
+    const currentPage = Math.max(Math.min(requestedPage, numPages), 1);
+
     const normalizedModel: NormalizedPaginationModel = {
       pageSizeIndex,
       setPageSizeIndex: setPageSizeIndex!,
@@ -62,7 +69,6 @@ const useCurrentPageRows: (
       showTextLabel: paginationModel?.showTextLabel,
     };
 
-    const pageSize = pageSizeOptions[pageSizeIndex];
     const lowerIndex = pageSize * (currentPage - 1);
     const upperIndex = lowerIndex + pageSize;
     const paginatedRows = sortedRows
@@ -77,7 +83,7 @@ const useCurrentPageRows: (
     paginationModel,
     pageSizeIndex,
     setPageSizeIndex,
-    currentPage,
+    requestedPage,
     setCurrentPage,
     maxPageButtons,
     componentSize,

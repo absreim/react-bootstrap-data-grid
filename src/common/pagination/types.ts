@@ -100,7 +100,9 @@ export interface ControlledPaginationState {
    */
   setPageSizeIndex: (pageSizeIndex: number) => void;
   /**
-   * The 1-based index of the currently displayed page.
+   * The 1-based index of the currently displayed page. If the page does not
+   * exist, such as when filtering reduces the number of pages, the last existing
+   * page is displayed instead.
    */
   currentPage: number;
   /**
