@@ -50,7 +50,7 @@ const SelectBodyCell: FC<SelectBodyCellProps> = ({
       aria-colindex={1}
     >
       <input
-        tabIndex={isSelectedForFocus ? 0 : 1}
+        tabIndex={isSelectedForFocus ? 0 : -1}
         className="form-check-input"
         type="checkbox"
         onChange={handleSelect}
