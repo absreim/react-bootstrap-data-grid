@@ -54,11 +54,15 @@ const InternalTable: FC<InternalTableProps> = ({
     showSelectCol,
   } = pipelineOutput;
 
+  const { selectedSet, rowsAreSelectable, selectionInfo, selectAllHandler } =
+    selectFns;
+
   const exportFnInfo = useExportFn({
     rows,
     cols,
     filteredRows: filterModel && filteredRows,
     currentPageRows: pagination && paginatedRows,
+    selectedSet: selectModel && selectedSet,
   });
 
   const showToolbar = filterModel || allowExport;
@@ -78,9 +82,6 @@ const InternalTable: FC<InternalTableProps> = ({
         }
       : undefined,
   });
-
-  const { selectedSet, rowsAreSelectable, selectionInfo, selectAllHandler } =
-    selectFns;
 
   const mainTable = (
     <table

@@ -21,6 +21,7 @@ const ExportForm: FC<ExportFormProps> = ({
     formattersExist,
     paginationEnabled,
     filteringEnabled,
+    selectionEnabled,
     rowCounts,
   },
   closeCallback,
@@ -71,6 +72,11 @@ const ExportForm: FC<ExportFormProps> = ({
       value: "paged",
       label: `Current page only (${getRowCountLabel("pagination", rowCounts.currentPage)})`,
       disabled: !paginationEnabled,
+    },
+    {
+      value: "selected",
+      label: `Selected rows only (${getRowCountLabel("selection", rowCounts.selected)})`,
+      disabled: !selectionEnabled,
     },
   ];
 

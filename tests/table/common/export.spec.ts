@@ -143,6 +143,10 @@ const parsedUnformattedCsvOutput = [
         name: "Current page only (pagination disabled)",
       });
       await expect(paginatedRowsOption).toBeDisabled();
+      const selectedRowsOption = container.getByRole("radio", {
+        name: "Selected rows only (selection disabled)",
+      });
+      await expect(selectedRowsOption).toBeDisabled();
       const formattedOption = container.getByRole("radio", {
         name: "Apply formatters to data (no formatters defined)",
       });

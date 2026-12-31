@@ -1,5 +1,6 @@
 import { useCallback, useId, useMemo } from "react";
 import { MultiSelectModel, SelectModel } from "../selection/types";
+import useControlledSelectModel from "../selection/useControlledSelectModel";
 import { SelectionInputModel } from "../../table/selection/SelectionInput";
 import isSubset from "../util/isSubset";
 import { RowDef, RowId } from "../types";
@@ -12,7 +13,8 @@ import { SelectionFns } from "./internalTypes";
 const useSelectionFns: (
   selectModel: SelectModel | undefined,
   rows: RowDef[],
-) => SelectionFns = (selectModel, rows) => {
+) => SelectionFns = (providedSelectModel, rows) => {
+  const selectModel = useControlledSelectModel(providedSelectModel, rows);
   const selectionExists = useMemo(() => {
     if (!selectModel) {
       return false;
@@ -85,7 +87,9 @@ const useSelectionFns: (
     if (selectModel.type === "single") {
       return {
         type: "radio",
-        name: selectModel.groupName || gridId,
+        name:
+          (selectModel.stateType !== "uncontrolled" && selectModel.groupName) ||
+          gridId,
       };
     }
 
