@@ -65,6 +65,11 @@ export interface MultiSelectState {
    */
   type: "multi";
   /**
+   * Discriminator that indicates that the selection is stored outside of the
+   * grid or table.
+   */
+  stateType?: "controlled";
+  /**
    * The ids of the currently selected rows.
    */
   selected: RowId[];
@@ -76,7 +81,7 @@ export interface MultiSelectState {
 
 /**
  * Object to enable and configure the selection feature for a grid or table in
- * the multiselect mode.
+ * the multiselect mode in an externally-controllable manner.
  *
  * @public
  */
@@ -92,6 +97,11 @@ export interface SingleSelectState {
    * A type discriminator.
    */
   type: "single";
+  /**
+   * Discriminator that indicates that the selection is stored outside of the
+   * grid or table.
+   */
+  stateType?: "controlled";
   /**
    * The id of the currently selected row, or null if none is selected.
    */
@@ -121,15 +131,85 @@ export interface SingleSelectState {
 
 /**
  * Object to enable and configure the selection feature for a grid or table in
- * the single select mode.
+ * the single select mode in an externally-controllable manner.
  *
  * @public
  */
 export type SingleSelectModel = BaseSelectModel & SingleSelectState;
 
 /**
+ * Properties specific to the {@link UncontrolledMultiSelectModel}.
+ *
+ * @public
+ */
+export interface UncontrolledMultiSelectInitState {
+  /**
+   * A type discriminator.
+   */
+  type: "multi";
+  /**
+   * Discriminator that indicates that the selection is stored internally by the
+   * grid or table.
+   */
+  stateType: "uncontrolled";
+  /**
+   * The ids of the rows that are selected initially. Changes to this value have
+   * no effect after the grid or table is mounted.
+   *
+   * @defaultValue `undefined` - no rows are selected initially
+   */
+  initialSelected?: RowId[];
+}
+
+/**
+ * Object to enable and configure the selection feature for a grid or table in
+ * the multiselect mode in an uncontrolled manner.
+ *
+ * @public
+ */
+export type UncontrolledMultiSelectModel = BaseSelectModel &
+  UncontrolledMultiSelectInitState;
+
+/**
+ * Properties specific to the {@link UncontrolledSingleSelectModel}.
+ *
+ * @public
+ */
+export interface UncontrolledSingleSelectInitState {
+  /**
+   * A type discriminator.
+   */
+  type: "single";
+  /**
+   * Discriminator that indicates that the selection is stored internally by the
+   * grid or table.
+   */
+  stateType: "uncontrolled";
+  /**
+   * The id of the row that is selected initially, or null if none is selected.
+   * Changes to this value have no effect after the grid or table is mounted.
+   *
+   * @defaultValue `undefined` - no row is selected initially
+   */
+  initialSelected?: RowId | null;
+}
+
+/**
+ * Object to enable and configure the selection feature for a grid or table in
+ * the single select mode in an uncontrolled manner.
+ *
+ * @public
+ */
+export type UncontrolledSingleSelectModel = BaseSelectModel &
+  UncontrolledSingleSelectInitState;
+
+/**
  * Object to enable and configure the selection feature for a grid or table.
  *
  * @public
  */
-export type SelectModel = SingleSelectModel | MultiSelectModel;
+export type SelectModel =
+  | SingleSelectModel
+  | MultiSelectModel
+  | UncontrolledSingleSelectModel
+  | UncontrolledMultiSelectModel;

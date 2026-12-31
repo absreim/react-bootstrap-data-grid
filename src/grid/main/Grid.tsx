@@ -289,6 +289,7 @@ const Grid: FC<GridProps> = ({
     cols,
     filteredRows: filterModel && filteredRows,
     currentPageRows: pagination && paginatedRows,
+    selectedSet: selectModel && selectedSet,
   });
   const toolbarInterfaces = useInterfaces({
     exportParams: allowExport ? { exportFnInfo } : undefined,

@@ -2,16 +2,17 @@ import { FormattedExportRow } from "./types";
 import { dateToDatetimeInputStr, dateToInputStr } from "../util";
 import Papa from "papaparse";
 import { useCallback, useMemo } from "react";
-import { ColDataTypeStrings, ColDef, RowDef } from "../types";
+import { ColDataTypeStrings, ColDef, RowDef, RowId } from "../types";
 
 export interface UseExportFnsParams {
   rows: RowDef[];
   cols: ColDef[];
   filteredRows?: RowDef[];
   currentPageRows?: RowDef[];
+  selectedSet?: Set<RowId>;
 }
 
-export type Stage = "original" | "filtered" | "paged";
+export type Stage = "original" | "filtered" | "paged" | "selected";
 export type FileType = "csv" | "json";
 export type ExportFn = (
   stage: Stage,
@@ -24,10 +25,12 @@ export interface ExportFnInfo {
   formattersExist: boolean;
   filteringEnabled: boolean;
   paginationEnabled: boolean;
+  selectionEnabled: boolean;
   rowCounts: {
     total: number;
     filtered?: number;
     currentPage?: number;
+    selected?: number;
   };
 }
 
@@ -120,10 +123,18 @@ const useExportFn: (params: UseExportFnsParams) => ExportFnInfo = ({
   cols,
   filteredRows,
   currentPageRows,
+  selectedSet,
 }) => {
   const formattersExist = useMemo(
     () => cols.reduce((prev, { formatter }) => prev || !!formatter, false),
     [cols],
+  );
+
+  // Based on the original rows so that selected rows are included regardless of
+  // filters and pagination.
+  const selectedRows = useMemo(
+    () => selectedSet && rows.filter(({ id }) => selectedSet.has(id)),
+    [rows, selectedSet],
   );
 
   const exportFn: (
@@ -144,6 +155,12 @@ const useExportFn: (params: UseExportFnsParams) => ExportFnInfo = ({
         );
       }
 
+      if (stage === "selected" && !selectedRows) {
+        throw Error(
+          "Cannot export selected rows because selection is not enabled for this grid",
+        );
+      }
+
       if (formatted && !formattersExist) {
         throw Error(
           "Cannot export formatted rows because formatters are not defined for this grid",
@@ -156,6 +173,8 @@ const useExportFn: (params: UseExportFnsParams) => ExportFnInfo = ({
             return filteredRows!;
           case "paged":
             return currentPageRows!;
+          case "selected":
+            return selectedRows!;
           default:
             return rows;
         }
@@ -168,7 +187,7 @@ const useExportFn: (params: UseExportFnsParams) => ExportFnInfo = ({
 
       exportJson(exportRows, cols, !formatted);
     },
-    [cols, currentPageRows, filteredRows, formattersExist, rows],
+    [cols, currentPageRows, filteredRows, formattersExist, rows, selectedRows],
   );
 
   return useMemo(
@@ -177,13 +196,22 @@ const useExportFn: (params: UseExportFnsParams) => ExportFnInfo = ({
       formattersExist,
       paginationEnabled: !!currentPageRows,
       filteringEnabled: !!filteredRows,
+      selectionEnabled: !!selectedRows,
       rowCounts: {
         total: rows.length,
         filtered: filteredRows?.length,
         currentPage: currentPageRows?.length,
+        selected: selectedRows?.length,
       },
     }),
-    [currentPageRows, exportFn, filteredRows, formattersExist, rows.length],
+    [
+      currentPageRows,
+      exportFn,
+      filteredRows,
+      formattersExist,
+      rows.length,
+      selectedRows,
+    ],
   );
 };
 
